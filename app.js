@@ -525,12 +525,14 @@ function openPersonDialog(personId) {
   const body = document.getElementById("person-dialog-body");
 
   badges.replaceChildren(
-    el("span", {
-      className: `badge badge-${p.lado || "raiz"}`,
-      textContent: p.lado === "paterno" ? "Ramo Paterno" : p.lado === "materno" ? "Ramo Materno" : "Raiz da Família",
-    }),
-    el("span", { className: "badge badge-vivo", textContent: GEN_LABELS[p.geracao] || `Geração ${p.geracao}` }),
-    p.emAuditoria ? el("span", { className: "badge badge-audit", textContent: "Em auditoria documental" }) : null
+    ...[
+      el("span", {
+        className: `badge badge-${p.lado || "raiz"}`,
+        textContent: p.lado === "paterno" ? "Ramo Paterno" : p.lado === "materno" ? "Ramo Materno" : "Raiz da Família",
+      }),
+      el("span", { className: "badge badge-vivo", textContent: GEN_LABELS[p.geracao] || `Geração ${p.geracao}` }),
+      p.emAuditoria ? el("span", { className: "badge badge-audit", textContent: "Em auditoria documental" }) : null,
+    ].filter(Boolean)
   );
 
   title.textContent = p.nome;
