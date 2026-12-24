@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raízes de Milagres — Família Dantas de Figueirêdo Belém</title>
+  <meta name="description" content="Acervo genealógico interativo, árvore familiar e relíquias documentais centenárias da família Dantas de Figueirêdo Belém em Milagres-CE e Sítio Genipapeiro II.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-seal" aria-hidden="true">❖</span>
+        <span class="brand-text">
+          <strong>Raízes de Milagres</strong>
+          <small>Dantas · Figueirêdo · Belém · Oliveira</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#arvore">Árvore</a>
+        <a href="#reliquias">Relíquias</a>
+        <a href="#linha-do-tempo">Linha do Tempo</a>
+        <a href="#contribuir">Contribuir</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- HERO -->
+    <section id="topo" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Cariri Cearense · Milagres-CE · Sítio Genipapeiro II</p>
+          <h1>Memória viva das nossas raízes</h1>
+          <p class="hero-lead">
+            Uma reconstrução documental das linhagens <strong>Belém de Oliveira</strong>, <strong>Alves de Oliveira</strong>,
+            <strong>Dantas</strong> e <strong>de Figueirêdo</strong> — reunindo certidões civis, livros manuscritos da
+            <em>Paróquia Nossa Senhora dos Milagres</em> e relatos da própria família.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#arvore">Explorar Árvore</a>
+            <a class="btn btn-secondary" href="#reliquias">Ver Relíquias Centenárias</a>
+          </div>
+          <p class="privacy-pill">
+            <span aria-hidden="true">🔒</span>
+            <strong>Privacidade ativa:</strong> familiares vivos aparecem apenas com o primeiro nome, sem datas pessoais; registros completos e manuscritos são exibidos apenas para antepassados históricos falecidos.
+          </p>
+        </div>
+
+        <aside class="hero-stats-card" aria-label="Resumo do acervo">
+          <div class="stats-grid" id="hero-stats">
+            <div class="stat-box">
+              <span class="stat-num" id="stat-geracoes">—</span>
+              <span class="stat-label">Gerações mapeadas</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="stat-pessoas">—</span>
+              <span class="stat-label">Familiares no acervo</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="stat-reliquias">—</span>
+              <span class="stat-label">Relíquias manuscritas</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="stat-ano">—</span>
+              <span class="stat-label">Registro mais antigo</span>
+            </div>
+          </div>
+          <div class="hero-highlight" id="hero-highlight">
+            <span class="badge badge-paterno">Destaque Histórico</span>
+            <h3>Casamento na Capela do Genipapeiro (1925)</h3>
+            <p>
+              Assento manuscrito comprovando a história guardada na memória da família: em 15/07/1925, o bisavô
+              <strong>Manoel Alves de Oliveira</strong> casou-se com <strong>Maria de Oliveira Belém</strong>, irmã de sua primeira esposa falecida, com dispensa eclesiástica de afinidade.
+            </p>
+            <button type="button" class="text-link-btn" data-open-relic="DOC-013">
+              Abrir manuscrito original de 1925 →
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ÁRVORE GENEALÓGICA -->
+    <section id="arvore" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Linhagens Documentadas</p>
+            <h2>Árvore Genealógica Interativa</h2>
+            <p class="section-desc">
+              Clique em qualquer pessoa para abrir sua ficha completa, navegar entre pais, cônjuges e filhos e inspecionar os manuscritos originais.
+            </p>
+          </div>
+
+          <div class="view-switcher" role="tablist" aria-label="Modo de visualização da árvore">
+            <button type="button" role="tab" aria-selected="true" class="tab-btn is-active" data-tree-view="pedigree">
+              Visualização em Árvore
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tree-view="geracoes">
+              Lista por Geração
+            </button>
+          </div>
+        </div>
+
+        <!-- Toolbar de filtros -->
+        <div class="toolbar">
+          <label class="search-field">
+            <span class="sr-only">Buscar antepassado por nome, sobrenome, local ou ano</span>
+            <input id="search-input" type="search" placeholder="Buscar por nome, sobrenome, sítio ou ano (ex.: Genipapeiro, Dantas, 1894)…">
+          </label>
+
+          <div class="filter-chips" role="group" aria-label="Filtrar por ramo familiar">
+            <button type="button" class="chip is-active" data-branch="todos">Todos</button>
+            <button type="button" class="chip" data-branch="paterno">Ramo Paterno · Belém / Oliveira</button>
+            <button type="button" class="chip" data-branch="materno">Ramo Materno · Dantas / Figueirêdo</button>
+            <button type="button" class="chip" data-branch="com-documentos">Com Relíquias</button>
+          </div>
+        </div>
+
+        <!-- Modo 1: Pedigree visual interativo com linhas SVG -->
+        <div id="pedigree-panel" class="pedigree-shell">
+          <div class="pedigree-controls">
+            <span class="legend">
+              <span><i class="dot dot-paterno"></i> Ramo Paterno</span>
+              <span><i class="dot dot-materno"></i> Ramo Materno</span>
+              <span><i class="dot dot-audit"></i> Em auditoria documental</span>
+            </span>
+            <span class="pedigree-hint">Arraste horizontalmente ou clique nos cartões para abrir a ficha</span>
+          </div>
+          <div class="pedigree-viewport" id="pedigree-viewport">
+            <div class="pedigree-stage" id="pedigree-stage">
+              <svg class="pedigree-lines" id="pedigree-svg" aria-hidden="true"></svg>
+              <div class="pedigree-columns" id="pedigree-columns"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modo 2: Explorar por Geração -->
+        <div id="generations-panel" class="generations-shell" hidden></div>
+      </div>
+    </section>
+
+    <!-- GALERIA DE RELÍQUIAS -->
+    <section id="reliquias" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Paróquia Nossa Senhora dos Milagres (1892–1944)</p>
+            <h2>Galeria de Relíquias Centenárias</h2>
+            <p class="section-desc">
+              Imagens originais em alta resolução dos livros manuscritos de batismos e casamentos. Clique em qualquer documento para dar zoom na caligrafia original e ler a transcrição fiel.
+            </p>
+          </div>
+        </div>
+
+        <div class="relics-grid" id="relics-grid"></div>
+      </div>
+    </section>
+
+    <!-- LINHA DO TEMPO -->
+    <section id="linha-do-tempo" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Do Século XIX aos Dias de Hoje</p>
+            <h2>Linha do Tempo da Família no Cariri</h2>
+            <p class="section-desc">
+              Os marcos históricos de Milagres-CE entrelaçados com os nascimentos, casamentos e alianças familiares comprovados em documento.
+            </p>
+          </div>
+        </div>
+
+        <ol class="timeline" id="timeline-list"></ol>
+      </div>
+    </section>
+
+    <!-- MEMÓRIAS & CONTRIBUIÇÃO FAMILIAR -->
+    <section id="contribuir" class="section section-tinted">
+      <div class="container contribute-grid">
+        <div class="memories-col">
+          <p class="eyebrow">História Oral</p>
+          <h2>Memórias Guardadas pela Família</h2>
+          <p class="section-desc">
+            Cada lembrança contada por pais, avós e tios ajuda a confirmar certidões antigas e destravar novas gerações.
+          </p>
+          <div class="memories-list" id="memories-list"></div>
+
+          <div class="open-mysteries-card">
+            <h3>O que ainda estamos investigando</h3>
+            <ul id="open-mysteries-list"></ul>
+          </div>
+        </div>
+
+        <div class="form-col">
+          <div class="contribute-card">
+            <p class="eyebrow">Construa conosco</p>
+            <h2>Enviar Memória, Foto ou Correção</h2>
+            <p class="form-intro">
+              É parente e lembra de um apelido, data, sítio, irmão ou história antiga? Preencha abaixo e envie direto no WhatsApp da família ou registre aqui como contribuição.
+            </p>
+
+            <form id="contribution-form" novalidate>
+              <div class="field-row">
+                <label class="field">
+                  <span>Seu nome</span>
+                  <input type="text" name="autor" required placeholder="Ex.: Tia Maria, Primo João…">
+                </label>
+                <label class="field">
+                  <span>Parentesco / Ramo</span>
+                  <select name="ramo">
+                    <option value="Paterno (Belém / Oliveira / Olívia)">Paterno (Belém / Oliveira / Olívia)</option>
+                    <option value="Materno (Dantas / Figueirêdo)">Materno (Dantas / Figueirêdo)</option>
+                    <option value="Ambos os lados / Geral">Ambos os lados / Geral</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Sobre qual familiar ou assunto?</span>
+                <input type="text" name="alvo" required list="pessoas-datalist" placeholder="Digite o nome de um antepassado ou assunto">
+                <datalist id="pessoas-datalist"></datalist>
+              </label>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Tipo de informação</span>
+                  <select name="tipo">
+                    <option value="História / Lembrança">História / Lembrança</option>
+                    <option value="Data / Local / Sítio">Data / Local / Sítio</option>
+                    <option value="Novo parente (irmão, filho, avô)">Novo parente (irmão, filho, avô)</option>
+                    <option value="Correção de nome ou data">Correção de nome ou data</option>
+                    <option value="Tenho foto ou certidão em casa">Tenho foto ou certidão em casa</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Época aproximada (opcional)</span>
+                  <input type="text" name="epoca" placeholder="Ex.: anos 1950, cerca de 1926">
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Conte os detalhes</span>
+                <textarea name="relato" rows="4" required placeholder="Conte o que você sabe ou lembra (nomes de pais, padrinhos, apelidos, cidades em Goiás/SP, sítios em Milagres)…"></textarea>
+              </label>
+
+              <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-whatsapp" id="btn-send-whatsapp">
+                  Enviar pelo WhatsApp
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-send-github">
+                  Registrar no GitHub
+                </button>
+                <button type="button" class="btn btn-secondary" id="btn-copy-json">
+                  Copiar texto / JSON
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Raízes de Milagres — Acervo Familiar Dantas de Figueirêdo Belém</strong>
+        <p>Fontes primárias: Paróquia Nossa Senhora dos Milagres (Diocese do Crato), Registro Civil do Ceará e FamilySearch.</p>
+      </div>
+      <div class="footer-meta">
+        <span id="footer-updated">Atualizado em —</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: FICHA DO ANTEPASSADO -->
+  <dialog id="person-dialog" class="modal person-modal" closedby="any" aria-labelledby="person-dialog-title">
+    <div class="modal-surface">
+      <header class="modal-header">
+        <div>
+          <div class="modal-badges" id="person-badges"></div>
+          <h2 id="person-dialog-title">—</h2>
+          <p id="person-subtitle" class="modal-subtitle"></p>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close-dialog="person-dialog" aria-label="Fechar ficha">✕</button>
+      </header>
+      <div class="modal-body" id="person-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: VISUALIZADOR DE RELÍQUIA EM ALTA RESOLUÇÃO -->
+  <dialog id="relic-dialog" class="modal relic-modal" closedby="any" aria-labelledby="relic-dialog-title">
+    <div class="relic-modal-layout">
+      <div class="relic-viewer-pane">
+        <div class="viewer-toolbar">
+          <div class="viewer-controls">
+            <button type="button" class="viewer-btn" id="zoom-out" title="Diminuir zoom (−)" aria-label="Diminuir zoom">−</button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="viewer-btn" id="zoom-in" title="Aumentar zoom (+)" aria-label="Aumentar zoom">+</button>
+            <button type="button" class="viewer-btn" id="zoom-reset" title="Ajustar à tela">Ajustar</button>
+            <button type="button" class="viewer-btn" id="rotate-img" title="Girar 90°">↻ Girar</button>
+          </div>
+          <button type="button" class="viewer-btn viewer-close-mobile" data-close-dialog="relic-dialog" aria-label="Fechar visualizador">✕ Fechar</button>
+        </div>
+        <div class="viewer-canvas" id="viewer-canvas">
+          <img id="viewer-img" alt="" draggable="false">
+        </div>
+        <p class="viewer-hint">Use a roda do mouse ou os botões acima para dar zoom · Arraste a imagem para ler a caligrafia</p>
+      </div>
+
+      <aside class="relic-info-pane">
+        <div class="relic-info-header">
+          <span class="badge badge-doc" id="relic-type-badge">Documento</span>
+          <button type="button" class="icon-btn modal-close" data-close-dialog="relic-dialog" aria-label="Fechar visualizador">✕</button>
+        </div>
+        <h2 id="relic-dialog-title">—</h2>
+        <dl class="relic-meta" id="relic-meta"></dl>
+        <div class="relic-transcription">
+          <h3>Leitura &amp; Detalhes Verificados</h3>
+          <p id="relic-notes"></p>
+        </div>
+        <div class="relic-linked-people">
+          <h3>Familiares citados</h3>
+          <div class="linked-pills" id="relic-people-links"></div>
+        </div>
+        <div class="relic-actions">
+          <a id="relic-download-btn" class="btn btn-primary" download>Baixar imagem original</a>
+          <a id="relic-fs-btn" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Ver no FamilySearch</a>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
