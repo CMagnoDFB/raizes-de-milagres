@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Árvore da Família — Belém · Oliveira · Dantas · Figueirêdo (Milagres-CE)</title>
+  <meta name="description" content="Árvore genealógica clássica (dos antepassados mais antigos no topo até a nova geração na base) com manuscritos centenários de Milagres-CE.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5efe3;
+      --bg-dots: rgba(112, 82, 52, 0.13);
+      --surface: #fffdf8;
+      --surface-alt: #f1e9da;
+      --ink: #221a13;
+      --ink-soft: #594b3e;
+      --ink-muted: #7d6d5d;
+      --border: rgba(68, 48, 30, 0.16);
+      --border-strong: rgba(68, 48, 30, 0.30);
+      --shadow-sm: 0 3px 12px rgba(42, 28, 15, 0.08);
+      --shadow-md: 0 12px 32px rgba(42, 28, 15, 0.14);
+
+      --paterno: #9b4523;
+      --paterno-soft: rgba(155, 69, 35, 0.12);
+      --materno: #2a5f50;
+      --materno-soft: rgba(42, 95, 80, 0.12);
+      --uniao: #9e711f;
+      --uniao-soft: rgba(158, 113, 31, 0.15);
+
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #16120f;
+      --bg-dots: rgba(240, 224, 200, 0.08);
+      --surface: #241e19;
+      --surface-alt: #2e2620;
+      --ink: #f4ede2;
+      --ink-soft: #cfc2b2;
+      --ink-muted: #9c8e7e;
+      --border: rgba(240, 224, 200, 0.14);
+      --border-strong: rgba(240, 224, 200, 0.26);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.6);
+
+      --paterno: #e18458;
+      --paterno-soft: rgba(225, 132, 88, 0.17);
+      --materno: #6bb59e;
+      --materno-soft: rgba(107, 181, 158, 0.17);
+      --uniao: #e0b45d;
+      --uniao-soft: rgba(224, 180, 93, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      flex: 0 0 auto;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+    }
+
+    .title-block {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .seal {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--uniao-soft);
+      color: var(--uniao);
+      border: 1px solid color-mix(in srgb, var(--uniao) 40%, transparent);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .title-block h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .title-block p {
+      margin: 0.1rem 0 0;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.38rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:hover { background: var(--surface); border-color: var(--border-strong); }
+    .btn-accent {
+      background: var(--paterno);
+      color: #fff;
+    }
+    .btn-accent:hover { background: var(--paterno); filter: brightness(1.08); border-color: transparent; }
+    .btn-gold {
+      background: var(--uniao-soft);
+      color: var(--uniao);
+      border-color: color-mix(in srgb, var(--uniao) 38%, transparent);
+    }
+    .btn-gold:hover { background: var(--uniao); color: #fff; }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-strong);
+    }
+
+    .zoom-val {
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-width: 44px;
+      text-align: center;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* LEGEND BAR */
+    .subbar {
+      flex: 0 0 auto;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 0.4rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-p { background: var(--paterno); }
+    .dot-m { background: var(--materno); }
+    .dot-u { background: var(--uniao); }
+
+    /* TREE CANVAS VIEWPORT */
+    .viewport {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      overflow: auto;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dots) 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
+      cursor: grab;
+      -webkit-overflow-scrolling: touch;
+    }
+    .viewport:active { cursor: grabbing; }
+
+    .canvas-sizer {
+      position: relative;
+      padding: 28px 36px 56px;
+      min-width: max-content;
+      min-height: max-content;
+      margin: 0 auto;
+    }
+
+    .tree-stage {
+      position: relative;
+      width: max-content;
+      min-width: 1680px;
+      transform-origin: top left;
+    }
+
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .rows-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .gen-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .gen-era {
+      padding: 0.55rem 0.7rem;
+      border-right: 3px solid var(--border-strong);
+      text-align: right;
+    }
+    .gen-era strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .gen-era span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 0.18rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .row-lanes {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: 100%;
+    }
+    .row-lanes.is-centered { justify-content: center; gap: 22px; }
+
+    .branch-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: nowrap;
+    }
+
+    .branch-banner {
+      display: flex;
+      justify-content: space-between;
+      padding-left: 168px;
+      margin-bottom: -44px;
+      pointer-events: none;
+    }
+    .branch-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .branch-pill.paterno {
+      background: var(--paterno-soft);
+      color: var(--paterno);
+      border-color: color-mix(in srgb, var(--paterno) 30%, transparent);
+    }
+    .branch-pill.materno {
+      background: var(--materno-soft);
+      color: var(--materno);
+      border-color: color-mix(in srgb, var(--materno) 30%, transparent);
+    }
+
+    /* COUPLE UNIT */
+    .couple-unit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .marriage-pill {
+      flex-shrink: 0;
+      border: 1px solid color-mix(in srgb, var(--uniao) 45%, transparent);
+      background: var(--surface);
+      color: var(--uniao);
+      border-radius: 999px;
+      padding: 0.28rem 0.56rem;
+      font: inherit;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.15;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s, background 0.15s, color 0.15s;
+      z-index: 3;
+    }
+    .marriage-pill:hover {
+      transform: scale(1.08);
+      background: var(--uniao);
+      color: #fff;
+    }
+    .marriage-pill.has-relic {
+      background: var(--uniao-soft);
+      border-width: 1.5px;
+    }
+    .marriage-pill small {
+      font-size: 0.62rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    /* PERSON CARD */
+    .node {
+      width: 162px;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--uniao);
+      border-radius: 13px;
+      padding: 0.56rem 0.68rem 0.62rem;
+      cursor: pointer;
+      font: inherit;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+      transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+      z-index: 2;
+    }
+    .node:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .node.paterno { border-top-color: var(--paterno); }
+    .node.materno { border-top-color: var(--materno); }
+    .node.uniao { border-top-color: var(--uniao); }
+    .node.is-secondary {
+      width: 146px;
+      border-style: dashed;
+      background: color-mix(in srgb, var(--surface) 88%, var(--surface-alt));
+    }
+    .node.is-living {
+      background: linear-gradient(180deg, var(--surface), var(--surface-alt));
+    }
+    .node.is-highlight {
+      outline: 3px solid var(--uniao);
+      outline-offset: 3px;
+    }
+
+    .node-name {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .node-dates {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .node-place {
+      font-size: 0.69rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .node-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 0.22rem;
+    }
+    .tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 0.1rem 0.42rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--ink-soft);
+    }
+    .tag-doc { background: var(--uniao-soft); color: var(--uniao); }
+    .tag-audit { background: rgba(186, 118, 22, 0.18); color: #9c6109; }
+    .tag-story { background: var(--paterno-soft); color: var(--paterno); }
+
+    /* FLOATING STORY CALLOUT ON 1925 */
+    .story-ribbon {
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: var(--paterno);
+      color: #fff;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      border: none;
+      z-index: 4;
+    }
+    .story-ribbon:hover { filter: brightness(1.12); }
+
+    /* DIALOGS */
+    dialog.modal {
+      padding: 0;
+      border: none;
+      background: transparent;
+      max-width: none;
+      max-height: none;
+      width: min(700px, calc(100vw - 1.5rem));
+      color: var(--ink);
+    }
+    dialog.modal::backdrop {
+      background: rgba(15, 10, 7, 0.74);
+      backdrop-filter: blur(4px);
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      max-height: calc(100dvh - 2rem);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 1.15rem 1.25rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .modal-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      margin: 0.25rem 0 0;
+      line-height: 1.12;
+    }
+    .modal-sub { margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--ink-muted); }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .modal-body {
+      padding: 1.15rem 1.25rem 1.35rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .info-box {
+      background: var(--uniao-soft);
+      border-left: 3px solid var(--uniao);
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .pills-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .pill-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .pill-btn:hover { border-color: var(--paterno); color: var(--paterno); }
+
+    /* RELIC GALLERY MODAL */
+    dialog.gallery-modal { width: min(980px, calc(100vw - 1.5rem)); }
+    .mini-relic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.9rem;
+    }
+    .mini-relic-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
+      font: inherit;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+    .mini-relic-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #1a1410;
+    }
+    .mini-relic-card div { padding: 0.7rem 0.8rem; }
+    .mini-relic-card strong { font-family: var(--font-serif); font-size: 1.08rem; display: block; line-height: 1.15; }
+    .mini-relic-card span { font-size: 0.75rem; color: var(--ink-muted); }
+
+    /* RELIC HIGH-RES VIEWER */
+    dialog.relic-modal { width: min(1160px, calc(100vw - 1.25rem)); }
+    .relic-layout {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.5fr 0.82fr;
+      height: min(88dvh, 780px);
+    }
+    .viewer-pane {
+      background: #130f0c;
+      color: #f3eadc;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .viewer-bar {
+      padding: 0.6rem 0.85rem;
+      background: rgba(0, 0, 0, 0.42);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .vbtn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 0.34rem 0.68rem;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .vbtn:hover { background: rgba(255, 255, 255, 0.25); }
+    .viewer-stage {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      cursor: grab;
+      touch-action: none;
+    }
+    .viewer-stage:active { cursor: grabbing; }
+    .viewer-stage img {
+      max-width: 95%;
+      max-height: 95%;
+      object-fit: contain;
+      user-select: none;
+      transform-origin: center center;
+    }
+    .viewer-tip {
+      margin: 0;
+      padding: 0.45rem;
+      font-size: 0.74rem;
+      text-align: center;
+      color: rgba(243, 234, 220, 0.72);
+      background: rgba(0, 0, 0, 0.35);
+    }
+    .relic-side {
+      padding: 1.15rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .relic-side h2 { font-family: var(--font-serif); font-size: 1.45rem; margin: 0; line-height: 1.15; }
+    .relic-side p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.5; }
+    .relic-side-actions { margin-top: auto; display: flex; flex-direction: column; gap: 0.5rem; }
+
+    @media (max-width: 900px) {
+      .relic-layout { grid-template-columns: 1fr; grid-template-rows: 54% 46%; height: 92dvh; }
+      .subbar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <div class="seal" aria-hidden="true">🌳</div>
+      <div>
+        <h1>Árvore da Família — Belém · Oliveira · Dantas · Figueirêdo</h1>
+        <p>Milagres – CE · Sítio Genipapeiro II · Visão clássica (mais antigos no topo → gerações atuais na base)</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-group" aria-label="Zoom da árvore">
+        <button type="button" class="btn" id="tree-zoom-out" title="Diminuir zoom">−</button>
+        <span class="zoom-val" id="tree-zoom-label">100%</span>
+        <button type="button" class="btn" id="tree-zoom-in" title="Aumentar zoom">+</button>
+        <button type="button" class="btn" id="tree-fit" title="Enquadrar árvore inteira na tela">Ajustar</button>
+      </div>
+
+      <button type="button" class="btn btn-gold" id="btn-open-relics">📜 Ver 8 Relíquias</button>
+      <button type="button" class="btn btn-accent" id="btn-focus-1925">💒 Genipapeiro 1925</button>
+      <button type="button" class="btn btn-outline" id="btn-theme" title="Alternar tema claro/escuro">◐ Tema</button>
+      <a class="btn btn-outline" href="./index.html">Acervo Completo</a>
+    </div>
+  </header>
+
+  <div class="subbar">
+    <div class="legend">
+      <span class="legend-item"><i class="dot dot-p"></i> <strong>Linhagem Belém &amp; Oliveira</strong> (Genipapeiro / Corredores)</span>
+      <span class="legend-item"><i class="dot dot-m"></i> <strong>Linhagem Dantas &amp; Figueirêdo</strong> (Milagres / Rosário)</span>
+      <span class="legend-item"><i class="dot dot-u"></i> <strong>Clique em qualquer nome ou anel 💍</strong> para abrir a história e o manuscrito centenário</span>
+    </div>
+    <div>🔒 Familiares vivos: exibidos só com o primeiro nome</div>
+  </div>
+
+  <main class="viewport" id="viewport" aria-label="Árvore Genealógica Clássica">
+    <div class="canvas-sizer" id="canvas-sizer">
+      <div class="tree-stage" id="tree-stage">
+        <svg class="tree-svg" id="tree-svg" aria-hidden="true"></svg>
+
+        <div class="branch-banner">
+          <span class="branch-pill paterno">Linhagem Belém &amp; Oliveira · Sítio Genipapeiro II</span>
+          <span class="branch-pill materno">Linhagem Dantas &amp; Figueirêdo · Milagres-CE</span>
+        </div>
+
+        <div class="rows-wrap" id="rows-wrap">
+          <!-- GER 6: TETRAVÓS (TOPO — MAIS ANTIGOS) -->
+          <section class="gen-row" data-gen="6">
+            <div class="gen-era">
+              <strong>Século XIX</strong>
+              <span>~1835 – 1849<br>Raízes mais antigas</span>
+            </div>
+            <div class="row-lanes">
+              <div class="branch-group" id="row6-paterno"></div>
+              <div class="branch-group" id="row6-materno"></div>
+            </div>
+          </section>
+
+          <!-- GER 5: TRISAVÓS -->
+          <section class="gen-row" data-gen="5">
+            <div class="gen-era">
+              <strong>Fim do Séc. XIX</strong>
+              <span>1865 – 1893<br>Casamentos 1892 &amp; 1893</span>
+            </div>
+            <div class="row-lanes">
+              <div class="branch-group" id="row5-paterno"></div>
+              <div class="branch-group" id="row5-materno"></div>
+            </div>
+          </section>
+
+          <!-- GER 4: BISAVÓS -->
+          <section class="gen-row" data-gen="4">
+            <div class="gen-era">
+              <strong>Início do Séc. XX</strong>
+              <span>1894 – 1925<br>Capela do Genipapeiro</span>
+            </div>
+            <div class="row-lanes">
+              <div class="branch-group" id="row4-paterno"></div>
+              <div class="branch-group" id="row4-materno"></div>
+            </div>
+          </section>
+
+          <!-- GER 3: AVÓS & TIOS-AVÓS -->
+          <section class="gen-row" data-gen="3">
+            <div class="gen-era">
+              <strong>Meados do Séc. XX</strong>
+              <span>~1914 – 1946<br>Casamento 1937</span>
+            </div>
+            <div class="row-lanes">
+              <div class="branch-group" id="row3-paterno"></div>
+              <div class="branch-group" id="row3-materno"></div>
+            </div>
+          </section>
+
+          <!-- GER 2: ENCONTRO DOS DOIS RAMOS -->
+          <section class="gen-row" data-gen="2">
+            <div class="gen-era">
+              <strong>Encontro dos Ramos</strong>
+              <span>1947 – Atual<br>União das famílias</span>
+            </div>
+            <div class="row-lanes is-centered" id="row2-center"></div>
+          </section>
+
+          <!-- GER 1: NOVA GERAÇÃO (BASE) -->
+          <section class="gen-row" data-gen="1">
+            <div class="gen-era">
+              <strong>Nova Geração</strong>
+              <span>Descendentes<br>Base da árvore</span>
+            </div>
+            <div class="row-lanes is-centered" id="row1-center"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL: FICHA DA PESSOA / CASAMENTO -->
+  <dialog id="person-dialog" class="modal" closedby="any">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="node-badges" id="p-badges"></div>
+          <h2 id="p-title">—</h2>
+          <p class="modal-sub" id="p-sub"></p>
+        </div>
+        <button type="button" class="close-btn" data-close="person-dialog" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body" id="p-body"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: GALERIA RÁPIDA DAS 8 RELÍQUIAS -->
+  <dialog id="gallery-dialog" class="modal gallery-modal" closedby="any">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2>Relíquias Manuscritas Originais (1892–1944)</h2>
+          <p class="modal-sub">Livros da Paróquia Nossa Senhora dos Milagres — clique em qualquer imagem para ampliar</p>
+        </div>
+        <button type="button" class="close-btn" data-close="gallery-dialog" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="mini-relic-grid" id="gallery-grid"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: VISUALIZADOR EM ALTA RESOLUÇÃO -->
+  <dialog id="relic-dialog" class="modal relic-modal" closedby="any">
+    <div class="relic-layout">
+      <div class="viewer-pane">
+        <div class="viewer-bar">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="vbtn" id="v-out">−</button>
+            <span id="v-pct" style="font-size:0.8rem;min-width:44px;text-align:center;">100%</span>
+            <button type="button" class="vbtn" id="v-in">+</button>
+            <button type="button" class="vbtn" id="v-reset">Ajustar</button>
+            <button type="button" class="vbtn" id="v-rot">↻ Girar</button>
+          </div>
+          <button type="button" class="vbtn" data-close="relic-dialog">✕ Fechar</button>
+        </div>
+        <div class="viewer-stage" id="v-stage">
+          <img id="v-img" alt="" draggable="false">
+        </div>
+        <p class="viewer-tip">Arraste a imagem ou use o zoom para mostrar a caligrafia centenária para a família</p>
+      </div>
+      <aside class="relic-side">
+        <h2 id="r-title">—</h2>
+        <p id="r-meta" style="font-weight:600;color:var(--uniao);"></p>
+        <p id="r-trans"></p>
+        <div class="relic-side-actions">
+          <a id="r-dl" class="btn btn-accent" style="justify-content:center;" download>Baixar imagem original</a>
+          <a id="r-fs" class="btn btn-outline" style="justify-content:center;" target="_blank" rel="noopener noreferrer">Abrir no FamilySearch ↗</a>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <script type="module">
+    const app = {
+      data: null,
+      people: new Map(),
+      docs: new Map(),
+      unions: new Map(),
+      treeScale: 1,
+      viewer: { scale: 1, rot: 0, x: 0, y: 0, drag: false, sx: 0, sy: 0 },
+    };
+
+    function el(tag, props = {}, children = []) {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(props)) {
+        if (v == null || v === false) continue;
+        if (k === "className") n.className = v;
+        else if (k === "textContent") n.textContent = v;
+        else n.setAttribute(k, String(v));
+      }
+      for (const c of Array.isArray(children) ? children : [children]) {
+        if (c == null || c === false) continue;
+        n.append(typeof c === "string" ? document.createTextNode(c) : c);
+      }
+      return n;
+    }
+
+    function fmtYear(info) {
+      if (!info || !info.data) return "";
+      const m = String(info.data).match(/\d{4}/);
+      return m ? `${info.aproximado ? "~" : ""}${m[0]}` : "";
+    }
+
+    function lifespan(p) {
+      if (p.vivo) return "Familiar vivo";
+      const b = fmtYear(p.nascimento) || fmtYear(p.batismo);
+      const d = fmtYear(p.obito);
+      if (b && d) return `${b} – ${d}`;
+      if (b) return `n. ${b}`;
+      if (d) return `† ${d}`;
+      return "Milagres-CE";
+    }
+
+    function makeNode(personId, opts = {}) {
+      const p = app.people.get(personId);
+      if (!p) return null;
+      const docs = (p.fontes || []).map((id) => app.docs.get(id)).filter((d) => d && d.imagem);
+      const cls = [
+        "node",
+        p.lado === "materno" ? "materno" : p.lado === "paterno" ? "paterno" : "uniao",
+        opts.secondary ? "is-secondary" : "",
+        p.vivo ? "is-living" : "",
+      ].filter(Boolean).join(" ");
+
+      const badges = el("div", { className: "node-badges" });
+      if (opts.roleTag) badges.append(el("span", { className: "tag tag-story", textContent: opts.roleTag }));
+      if (docs.length) badges.append(el("span", { className: "tag tag-doc", textContent: `📜 ${docs.length} relíquia${docs.length > 1 ? "s" : ""}` }));
+      if (p.emAuditoria) badges.append(el("span", { className: "tag tag-audit", textContent: "Em auditoria" }));
+
+      const btn = el("button", {
+        type: "button",
+        className: cls,
+        "data-node-id": p.id,
+      }, [
+        el("span", { className: "node-name", textContent: p.nome }),
+        el("span", { className: "node-dates", textContent: lifespan(p) }),
+        !p.vivo && (opts.place || p.nascimento?.local)
+          ? el("span", { className: "node-place", textContent: opts.place || p.nascimento.local })
+          : null,
+        badges.childElementCount ? badges : null,
+      ]);
+
+      btn.addEventListener("click", () => openPerson(p.id));
+      return btn;
+    }
+
+    function makeMarriagePill(unionId, labelTop, labelSub, docId) {
+      const hasRelic = Boolean(docId && app.docs.get(docId)?.imagem);
+      const btn = el("button", {
+        type: "button",
+        className: `marriage-pill ${hasRelic ? "has-relic" : ""}`,
+        "data-union-id": unionId,
+        title: hasRelic ? "Clique para abrir o manuscrito original do casamento" : "Detalhes da união",
+      }, [
+        el("span", { textContent: labelTop }),
+        labelSub ? el("small", { textContent: labelSub }) : null,
+      ]);
+
+      btn.addEventListener("click", () => {
+        if (hasRelic) openRelic(docId);
+        else {
+          const u = app.unions.get(unionId);
+          if (u?.pessoa1Id) openPerson(u.pessoa1Id);
+        }
+      });
+      return btn;
+    }
+
+    function makeCouple(unionId, p1Id, p2Id, mTop, mSub, docId, extraNodeAfter) {
+      const wrap = el("div", { className: "couple-unit", "data-couple": unionId }, [
+        makeNode(p1Id),
+        makeMarriagePill(unionId, mTop, mSub, docId),
+        makeNode(p2Id),
+      ]);
+      if (extraNodeAfter) wrap.append(extraNodeAfter);
+      return wrap;
+    }
+
+    function buildClassicTree() {
+      // ROW 6 — Mais antigos (~1835–1849)
+      const r6p = document.getElementById("row6-paterno");
+      r6p.append(
+        makeCouple("U011", "P028", "P029", "💍", "Séc. XIX"),
+        makeCouple("U012", "P030", "P031", "💍", "Séc. XIX"),
+        makeCouple("U010", "P024", "P025", "💍", "Auditoria")
+      );
+
+      // ROW 5 — Trisavós (1865–1893)
+      const r5p = document.getElementById("row5-paterno");
+      r5p.style.gap = "90px";
+      r5p.style.paddingLeft = "120px";
+      r5p.append(
+        makeCouple("U006", "P020", "P021", "💍 1892", "📜 Ver", "DOC-016"),
+        makeCouple("U007", "P022", "P023", "💍 1893", "Corredores", null)
+      );
+
+      // ROW 4 — Bisavós (Paterno: Manoel Alves + 2 irmãs! | Materno: Raimundo×Firmina & Manoel Alves×Maria Dantas)
+      const r4p = document.getElementById("row4-paterno");
+      r4p.style.paddingLeft = "24px";
+      const sister1Wrap = el("div", { style: "display:inline-flex;align-items:center;gap:6px;" }, [
+        makeMarriagePill("U004", "1º cas.", "1918 📜", "DOC-014"),
+        makeNode("P014", { secondary: true, roleTag: "1ª esposa · irmã" }),
+      ]);
+      const manoelCouple = makeCouple("U005", "P012", "P013", "💍 1925", "Genipapeiro 📜", "DOC-013", sister1Wrap);
+      const ribbon = el("button", {
+        type: "button",
+        className: "story-ribbon",
+        textContent: "✨ História real da família: casou-se com a irmã da 1ª esposa (ver manuscrito 1925)",
+      });
+      ribbon.addEventListener("click", () => openRelic("DOC-013"));
+      manoelCouple.append(ribbon);
+      r4p.append(manoelCouple);
+
+      const r4m = document.getElementById("row4-materno");
+      r4m.append(
+        makeCouple("U008", "P016", "P017", "💍", "Rosário"),
+        makeCouple("U009", "P018", "P019", "💍", "Milagres")
+      );
+
+      // ROW 3 — Avós & Tios-Avós
+      const r3p = document.getElementById("row3-paterno");
+      r3p.style.paddingLeft = "45px";
+      r3p.append(
+        makeNode("P015", { secondary: true, roleTag: "Irmã · 1924" }),
+        makeCouple("U002", "P008", "P009", "💍", "Genipapeiro II")
+      );
+
+      const r3m = document.getElementById("row3-materno");
+      r3m.append(
+        makeNode("P027", { secondary: true, roleTag: "Irmã · cas. 1944" }),
+        makeNode("P026", { secondary: true, roleTag: "Irmão · 1917" }),
+        makeCouple("U003", "P010", "P011", "💍 1937", "Milagres 📜", "DOC-012")
+      );
+
+      // ROW 2 — Encontro dos dois ramos (Adalberto 💍 Francisca + irmãos Miguel & Maria Jara)
+      const r2 = document.getElementById("row2-center");
+      r2.append(
+        makeCouple("U001", "P002", "P003", "💍", "União"),
+        makeNode("P006", { secondary: true, roleTag: "Irmão · 1947" }),
+        makeNode("P007", { secondary: true, roleTag: "Irmã · 1948" })
+      );
+
+      // ROW 1 — Nova geração (base, em pé de igualdade!)
+      const r1 = document.getElementById("row1-center");
+      r1.append(
+        makeNode("P004"),
+        makeNode("P001"),
+        makeNode("P005")
+      );
+
+      requestAnimationFrame(() => {
+        drawConnectors();
+        fitToScreen();
+      });
+    }
+
+    function drawConnectors() {
+      const stage = document.getElementById("tree-stage");
+      const svg = document.getElementById("tree-svg");
+      const prevTransform = stage.style.transform;
+      stage.style.transform = "scale(1)";
+
+      const sRect = stage.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${stage.scrollWidth} ${stage.scrollHeight}`);
+      svg.replaceChildren();
+
+      const ns = "http://www.w3.org/2000/svg";
+
+      function anchorOf(sel) {
+        const node = stage.querySelector(sel);
+        if (!node) return null;
+        const r = node.getBoundingClientRect();
+        return {
+          cx: r.left + r.width / 2 - sRect.left,
+          top: r.top - sRect.top,
+          bottom: r.bottom - sRect.top,
+        };
+      }
+
+      // Links explícitos de casal (anel 💍) -> filhos abaixo
+      const links = [
+        { from: '[data-union-id="U011"]', to: ["P020"], color: "var(--paterno)" },
+        { from: '[data-union-id="U012"]', to: ["P021"], color: "var(--paterno)" },
+        { from: '[data-union-id="U010"]', to: ["P022"], color: "var(--uniao)", dashed: true },
+        { from: '[data-union-id="U006"]', to: ["P012"], color: "var(--paterno)" },
+        { from: '[data-union-id="U007"]', to: ["P013", "P014"], color: "var(--paterno)" },
+        { from: '[data-union-id="U005"]', to: ["P015", "P008"], color: "var(--paterno)" },
+        { from: '[data-union-id="U008"]', to: ["P027", "P026", "P010"], color: "var(--materno)" },
+        { from: '[data-union-id="U009"]', to: ["P011"], color: "var(--materno)" },
+        { from: '[data-union-id="U002"]', to: ["P002"], color: "var(--paterno)" },
+        { from: '[data-union-id="U003"]', to: ["P003", "P006", "P007"], color: "var(--materno)" },
+        { from: '[data-union-id="U001"]', to: ["P004", "P001", "P005"], color: "var(--uniao)" },
+      ];
+
+      for (const link of links) {
+        const src = anchorOf(link.from);
+        if (!src) continue;
+        const targets = link.to.map((id) => anchorOf(`[data-node-id="${id}"]`)).filter(Boolean);
+        if (!targets.length) continue;
+
+        const midY = src.bottom + (targets[0].top - src.bottom) * 0.48;
+
+        // Linha vertical saindo do anel do casal
+        const stem = document.createElementNS(ns, "path");
+        stem.setAttribute("d", `M ${src.cx} ${src.bottom} L ${src.cx} ${midY}`);
+        stem.setAttribute("fill", "none");
+        stem.setAttribute("stroke", link.color);
+        stem.setAttribute("stroke-width", "2.4");
+        stem.setAttribute("stroke-opacity", "0.65");
+        if (link.dashed) stem.setAttribute("stroke-dasharray", "6 5");
+        svg.append(stem);
+
+        // Barra horizontal cobrindo todos os filhos + o tronco
+        const xs = [src.cx, ...targets.map((t) => t.cx)];
+        const minX = Math.min(...xs);
+        const maxX = Math.max(...xs);
+        if (maxX - minX > 1) {
+          const bar = document.createElementNS(ns, "path");
+          bar.setAttribute("d", `M ${minX} ${midY} L ${maxX} ${midY}`);
+          bar.setAttribute("fill", "none");
+          bar.setAttribute("stroke", link.color);
+          bar.setAttribute("stroke-width", "2.4");
+          bar.setAttribute("stroke-opacity", "0.65");
+          if (link.dashed) bar.setAttribute("stroke-dasharray", "6 5");
+          svg.append(bar);
+        }
+
+        // Ramos verticais descendo em cada filho
+        for (const t of targets) {
+          const drop = document.createElementNS(ns, "path");
+          drop.setAttribute("d", `M ${t.cx} ${midY} L ${t.cx} ${t.top}`);
+          drop.setAttribute("fill", "none");
+          drop.setAttribute("stroke", link.color);
+          drop.setAttribute("stroke-width", "2.4");
+          drop.setAttribute("stroke-opacity", "0.65");
+          if (link.dashed) drop.setAttribute("stroke-dasharray", "6 5");
+          svg.append(drop);
+        }
+      }
+
+      stage.style.transform = prevTransform;
+    }
+
+    function setTreeZoom(next) {
+      const stage = document.getElementById("tree-stage");
+      const sizer = document.getElementById("canvas-sizer");
+      app.treeScale = Math.min(1.5, Math.max(0.38, next));
+      stage.style.transform = `scale(${app.treeScale})`;
+      const baseW = stage.scrollWidth;
+      const baseH = stage.scrollHeight;
+      sizer.style.width = `${Math.ceil(baseW * app.treeScale) + 72}px`;
+      sizer.style.height = `${Math.ceil(baseH * app.treeScale) + 96}px`;
+      document.getElementById("tree-zoom-label").textContent = `${Math.round(app.treeScale * 100)}%`;
+    }
+
+    function fitToScreen() {
+      const vp = document.getElementById("viewport");
+      const stage = document.getElementById("tree-stage");
+      const prev = stage.style.transform;
+      stage.style.transform = "scale(1)";
+      const baseW = stage.scrollWidth;
+      stage.style.transform = prev;
+      const targetScale = Math.min(1.0, (vp.clientWidth - 56) / baseW);
+      setTreeZoom(targetScale);
+      vp.scrollTo({ left: 0, top: 0, behavior: "smooth" });
+    }
+
+    /* ============ MODAIS ============ */
+    function openPerson(personId) {
+      const p = app.people.get(personId);
+      if (!p) return;
+      const dlg = document.getElementById("person-dialog");
+      const badges = document.getElementById("p-badges");
+      badges.replaceChildren(
+        ...[
+          el("span", { className: "tag", textContent: p.lado === "paterno" ? "Ramo Belém & Oliveira" : p.lado === "materno" ? "Ramo Dantas & Figueirêdo" : "Nova Geração" }),
+          p.vivo ? el("span", { className: "tag", textContent: "🔒 Familiar vivo" }) : null,
+          p.emAuditoria ? el("span", { className: "tag tag-audit", textContent: "Em auditoria documental" }) : null,
+        ].filter(Boolean)
+      );
+
+      document.getElementById("p-title").textContent = p.nome;
+      document.getElementById("p-sub").textContent = p.vivo
+        ? "Dados pessoais protegidos por privacidade."
+        : [lifespan(p), p.nascimento?.local || "Milagres, Ceará, Brasil"].filter(Boolean).join(" · ");
+
+      const body = document.getElementById("p-body");
+      body.replaceChildren();
+
+      if (p.vivo) {
+        body.append(el("div", {
+          className: "info-box",
+          textContent: "Por privacidade dos familiares vivos, o site exibe apenas o primeiro nome, sem datas de nascimento.",
+        }));
+      } else {
+        if (p.notas) body.append(el("div", { className: "info-box", textContent: p.notas }));
+
+        const docs = (p.fontes || []).map((id) => app.docs.get(id)).filter(Boolean);
+        if (docs.length) {
+          const wrap = el("div", { className: "pills-wrap" });
+          for (const d of docs) {
+            if (d.imagem) {
+              const b = el("button", { type: "button", className: "pill-btn", textContent: `📜 Abrir relíquia: ${d.titulo}` });
+              b.addEventListener("click", () => { dlg.close(); openRelic(d.id); });
+              wrap.append(b);
+            } else if (d.urlFamilySearch) {
+              wrap.append(el("a", { className: "pill-btn", href: d.urlFamilySearch, target: "_blank", rel: "noopener noreferrer", textContent: `📄 ${d.titulo} ↗` }));
+            }
+          }
+          body.append(el("div", {}, [el("strong", { textContent: "Documentos vinculados:", style: "display:block;margin-bottom:0.45rem;font-size:0.86rem;" }), wrap]));
+        }
+
+        if (p.familySearchPid) {
+          body.append(el("a", {
+            className: "btn btn-outline",
+            style: "align-self:flex-start;",
+            href: `https://www.familysearch.org/pt/tree/person/details/${encodeURIComponent(p.familySearchPid)}`,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            textContent: `Ver perfil no FamilySearch (${p.familySearchPid}) ↗`,
+          }));
+        }
+      }
+
+      if (!dlg.open) dlg.showModal();
+    }
+
+    function applyViewer() {
+      const img = document.getElementById("v-img");
+      const { scale, rot, x, y } = app.viewer;
+      img.style.transform = `translate(${x}px, ${y}px) scale(${scale}) rotate(${rot}deg)`;
+      document.getElementById("v-pct").textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function openRelic(docId) {
+      const d = app.docs.get(docId);
+      if (!d || !d.imagem) return;
+      document.getElementById("r-title").textContent = d.titulo;
+      document.getElementById("r-meta").textContent = `${d.data} · ${d.local}`;
+      document.getElementById("r-trans").textContent = d.transcricao || d.destaque || "";
+
+      const img = document.getElementById("v-img");
+      img.src = d.imagem;
+      img.alt = d.titulo;
+      app.viewer = { scale: 1, rot: 0, x: 0, y: 0, drag: false, sx: 0, sy: 0 };
+      applyViewer();
+
+      const dl = document.getElementById("r-dl");
+      dl.href = d.imagem;
+      dl.setAttribute("download", d.imagem.split("/").pop());
+
+      const fs = document.getElementById("r-fs");
+      if (d.urlFamilySearch) { fs.href = d.urlFamilySearch; fs.hidden = false; } else fs.hidden = true;
+
+      const dlg = document.getElementById("relic-dialog");
+      if (!dlg.open) dlg.showModal();
+    }
+
+    function openRelicGallery() {
+      const grid = document.getElementById("gallery-grid");
+      grid.replaceChildren();
+      const list = app.data.documentos.filter((d) => d.imagem).sort((a, b) => (a.data || "").localeCompare(b.data || ""));
+      for (const d of list) {
+        const card = el("button", { type: "button", className: "mini-relic-card" }, [
+          el("img", { src: d.imagem, alt: d.titulo, loading: "lazy" }),
+          el("div", {}, [
+            el("strong", { textContent: d.titulo }),
+            el("span", { textContent: `${d.data} · ${d.local}` }),
+          ]),
+        ]);
+        card.addEventListener("click", () => {
+          document.getElementById("gallery-dialog").close();
+          openRelic(d.id);
+        });
+        grid.append(card);
+      }
+      document.getElementById("gallery-dialog").showModal();
+    }
+
+    /* ============ INTERAÇÕES & ARRASTAR TELA ============ */
+    function initInteractions() {
+      document.getElementById("tree-zoom-in").addEventListener("click", () => setTreeZoom(app.treeScale + 0.14));
+      document.getElementById("tree-zoom-out").addEventListener("click", () => setTreeZoom(app.treeScale - 0.14));
+      document.getElementById("tree-fit").addEventListener("click", fitToScreen);
+      document.getElementById("btn-open-relics").addEventListener("click", openRelicGallery);
+      document.getElementById("btn-focus-1925").addEventListener("click", () => openRelic("DOC-013"));
+
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+      });
+
+      // Drag scroll on tree viewport
+      const vp = document.getElementById("viewport");
+      let pan = false, px = 0, py = 0, sl = 0, st = 0;
+      vp.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button, a")) return;
+        pan = true; px = e.clientX; py = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!pan) return;
+        vp.scrollLeft = sl - (e.clientX - px);
+        vp.scrollTop = st - (e.clientY - py);
+      });
+      window.addEventListener("pointerup", () => { pan = false; });
+
+      // Relic viewer controls
+      document.getElementById("v-in").addEventListener("click", () => { app.viewer.scale = Math.min(5, app.viewer.scale + 0.35); applyViewer(); });
+      document.getElementById("v-out").addEventListener("click", () => { app.viewer.scale = Math.max(0.6, app.viewer.scale - 0.35); applyViewer(); });
+      document.getElementById("v-reset").addEventListener("click", () => { app.viewer.scale = 1; app.viewer.rot = 0; app.viewer.x = 0; app.viewer.y = 0; applyViewer(); });
+      document.getElementById("v-rot").addEventListener("click", () => { app.viewer.rot = (app.viewer.rot + 90) % 360; applyViewer(); });
+
+      const vStage = document.getElementById("v-stage");
+      vStage.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        app.viewer.scale = Math.min(5, Math.max(0.6, app.viewer.scale + (e.deltaY < 0 ? 0.2 : -0.2)));
+        applyViewer();
+      }, { passive: false });
+      vStage.addEventListener("pointerdown", (e) => {
+        app.viewer.drag = true; app.viewer.sx = e.clientX - app.viewer.x; app.viewer.sy = e.clientY - app.viewer.y;
+        vStage.setPointerCapture(e.pointerId);
+      });
+      vStage.addEventListener("pointermove", (e) => {
+        if (!app.viewer.drag) return;
+        app.viewer.x = e.clientX - app.viewer.sx; app.viewer.y = e.clientY - app.viewer.sy;
+        applyViewer();
+      });
+      vStage.addEventListener("pointerup", () => { app.viewer.drag = false; });
+
+      for (const b of document.querySelectorAll("[data-close]")) {
+        b.addEventListener("click", () => document.getElementById(b.getAttribute("data-close"))?.close());
+      }
+      for (const d of document.querySelectorAll("dialog.modal")) {
+        d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+      }
+    }
+
+    async function init() {
+      initInteractions();
+      const res = await fetch("./data/familia.json", { cache: "no-store" });
+      app.data = await res.json();
+      for (const p of app.data.pessoas) app.people.set(p.id, p);
+      for (const d of app.data.documentos) app.docs.set(d.id, d);
+      for (const u of app.data.unioes || []) app.unions.set(u.id, u);
+      buildClassicTree();
+    }
+
+    init();
+  </script>
+</body>
+</html>
