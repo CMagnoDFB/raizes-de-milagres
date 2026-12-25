@@ -294,7 +294,7 @@
       display: flex;
       justify-content: space-between;
       padding-left: 168px;
-      margin-bottom: -44px;
+      margin-bottom: 18px;
       pointer-events: none;
     }
     .branch-pill {
@@ -1113,8 +1113,9 @@
       const prev = stage.style.transform;
       stage.style.transform = "scale(1)";
       const baseW = stage.scrollWidth;
+      const baseH = stage.scrollHeight;
       stage.style.transform = prev;
-      const targetScale = Math.min(1.0, (vp.clientWidth - 56) / baseW);
+      const targetScale = Math.min(1.0, (vp.clientWidth - 56) / baseW, (vp.clientHeight - 48) / baseH);
       setTreeZoom(targetScale);
       vp.scrollTo({ left: 0, top: 0, behavior: "smooth" });
     }
