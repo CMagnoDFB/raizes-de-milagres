@@ -3,51 +3,18 @@
     "projeto": "Raízes de Milagres — Família Dantas de Figueirêdo Belém",
     "titularId": "P001",
     "baseGeografica": "Milagres, Ceará, Brasil",
-    "nucleoRuralPaterno": "Sítio Genipapeiro II, Milagres-CE",
-    "atualizadoEm": "24/12/2026",
+    "nucleoRuralPaterno": "Sítio Genipapeiro II e Sítio Água Vermelha, Milagres-CE",
+    "atualizadoEm": "26/12/2026",
     "privacidadeVivos": "primeiro-nome-sem-datas"
   },
   "pessoas": [
-    {
-      "id": "P001",
-      "nome": "Carlos Magno",
-      "sexo": "M",
-      "geracao": 1,
-      "lado": "raiz",
-      "vivo": true
-    },
-    {
-      "id": "P004",
-      "nome": "Abel",
-      "sexo": "M",
-      "geracao": 1,
-      "lado": "raiz",
-      "vivo": true
-    },
-    {
-      "id": "P005",
-      "nome": "João Paulo",
-      "sexo": "M",
-      "geracao": 1,
-      "lado": "raiz",
-      "vivo": true
-    },
-    {
-      "id": "P002",
-      "nome": "Adalberto",
-      "sexo": "M",
-      "geracao": 2,
-      "lado": "paterno",
-      "vivo": true
-    },
-    {
-      "id": "P003",
-      "nome": "Francisca",
-      "sexo": "F",
-      "geracao": 2,
-      "lado": "materno",
-      "vivo": true
-    },
+    { "id": "P001", "nome": "Carlos Magno", "sexo": "M", "geracao": 1, "lado": "raiz", "vivo": true },
+    { "id": "P004", "nome": "Abel", "sexo": "M", "geracao": 1, "lado": "raiz", "vivo": true },
+    { "id": "P005", "nome": "João Paulo", "sexo": "M", "geracao": 1, "lado": "raiz", "vivo": true },
+    { "id": "P042", "nome": "Kend", "sexo": null, "geracao": 1, "lado": "paterno", "vivo": true },
+    { "id": "P002", "nome": "Adalberto", "sexo": "M", "geracao": 2, "lado": "paterno", "vivo": true },
+    { "id": "P041", "nome": "Aldemir", "sexo": "M", "geracao": 2, "lado": "paterno", "vivo": true },
+    { "id": "P003", "nome": "Francisca", "sexo": "F", "geracao": 2, "lado": "materno", "vivo": true },
     {
       "id": "P006",
       "nome": "Miguel Dantas",
@@ -59,8 +26,8 @@
       "familySearchPid": "PV3L-LKK",
       "nascimento": { "data": "1947-01", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
       "obito": { "data": "1947-02-28", "aproximado": false, "local": "Milagres, Ceará, Brasil" },
-      "resumo": "Irmão bebê falecido com 1 mês; teve Manoel Alves de Oliveira e Maria de Oliveira Belém como padrinhos de batismo.",
-      "notas": "Faleceu com 1 mês de idade em Milagres-CE (Registro Civil, 28/02/1947). O compadrio em seu batismo conectou os dois ramos da família décadas antes da geração atual.",
+      "resumo": "Irmão bebê falecido com 1 mês; teve 'Nezinho' e 'Maria Neném' como padrinhos de batismo.",
+      "notas": "Faleceu com 1 mês de idade em Milagres-CE (Registro Civil, 28/02/1947). O compadrio de Manoel Alves de Oliveira ('Nezinho') e Maria de Oliveira Belém ('Maria Neném') em seu batismo conectou os dois ramos da família décadas antes da geração atual.",
       "fontes": ["DOC-010"]
     },
     {
@@ -75,13 +42,13 @@
       "nascimento": { "data": "1948-03", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
       "obito": { "data": "1948-11-14", "aproximado": false, "local": "Milagres, Ceará, Brasil" },
       "resumo": "Irmã bebê falecida com 8 meses em Milagres-CE (Certidão nº 949).",
-      "notas": "Seu registro civil de óbito em Milagres-CE (14/11/1948, Certidão #949) foi a chave que revelou os nomes completos dos avós maternos: Antônio Dantas Figueiredo e Margarida Dantas Figueiredo.",
+      "notas": "Seu registro civil de óbito em Milagres-CE (14/11/1948, Certidão #949) revelou os nomes completos dos avós maternos: Antônio Dantas Figueiredo e Margarida Dantas Figueiredo.",
       "fontes": ["DOC-009"]
     },
     {
       "id": "P008",
-      "nome": "José Belém de Oliveira",
-      "nomesAlternativos": [],
+      "nome": "José Belém de Oliveira (\"Zequinha\")",
+      "nomesAlternativos": ["José Belém de Oliveira", "Zequinha"],
       "sexo": "M",
       "geracao": 3,
       "lado": "paterno",
@@ -89,18 +56,66 @@
       "familySearchPid": "PV3G-6KK",
       "nascimento": { "data": "1926-06-19", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
       "obito": { "data": "2017", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
-      "resumo": "Avô paterno, radicado no Sítio Genipapeiro II, Milagres-CE.",
-      "notas": "Família radicada no Sítio Genipapeiro II, zona rural de Milagres-CE; faleceu entre 2016 e 2018. Há forte pista documental para nascimento em 19/06/1926 (11 meses após o casamento dos pais na Capela do Genipapeiro; batismo de 1926 sob regra de 100 anos no FamilySearch).",
+      "resumo": "Avô paterno ('Zequinha'), Sítio Genipapeiro II; casou-se em Goiás (~1952) e voltou a Milagres (~1953–54).",
+      "notas": "Conhecido na família como 'Zequinha', radicado no Sítio Genipapeiro II (Milagres-CE); faleceu entre 2016 e 2018. Conheceu Olívia viajando pelo Sudeste/Centro-Oeste; casaram-se em Goiás por volta de 1952 (com testemunho de anciões locais atestando estado de solteiro) e retornaram a Milagres em ~1953–1954. Forte pista para nascimento em 19/06/1926 (11 meses após o casamento dos pais na Capela do Genipapeiro).",
       "fontes": ["DOC-011"]
     },
+    { "id": "P009", "nome": "Olívia", "sexo": "F", "geracao": 3, "lado": "paterno", "vivo": true },
     {
-      "id": "P009",
-      "nome": "Olívia",
+      "id": "P015",
+      "nome": "Maria Alves de Oliveira",
+      "nomesAlternativos": ["Maria"],
       "sexo": "F",
       "geracao": 3,
       "lado": "paterno",
-      "vivo": true
+      "vivo": false,
+      "nascimento": { "data": "1924-01-04", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
+      "batismo": { "data": "1924-01-20", "local": "Igreja Matriz de Milagres, Ceará, Brasil" },
+      "resumo": "Irmã de Zequinha; casou-se em 22/06/1956 com Odilo Belém de Oliveira (8 filhos).",
+      "notas": "Filha de Manoel Alves de Oliveira ('Nezinho') e Maria de Oliveira Belém ('Maria Neném'). Confirmada na biografia oficial do PL nº 077/2025 (Lei Mun. nº 1.667/2026) como esposa de Odilo Belém de Oliveira (cas. 22/06/1956, 8 filhos). Fortíssima correspondência com o batismo de Maria em 20/01/1924 (DOC-017).",
+      "fontes": ["DOC-002", "DOC-017"]
     },
+    {
+      "id": "P035",
+      "nome": "Odilo Belém de Oliveira",
+      "nomesAlternativos": ["Seu Odilo"],
+      "sexo": "M",
+      "geracao": 3,
+      "lado": "paterno",
+      "vivo": false,
+      "nascimento": { "data": "1925-05-18", "aproximado": false, "local": "Sítio Corredores, Milagres, Ceará, Brasil" },
+      "obito": { "data": "2021", "aproximado": false, "local": "Sítio Genipapeiro I, Milagres, Ceará, Brasil" },
+      "resumo": "Marido de Maria Alves de Oliveira (cas. 1956); líder comunitário e patrono da UBS Genipapeiro I.",
+      "notas": "Filho de Raimundo Belém de Oliveira e Maria Belém de Oliveira; nasceu em 18/05/1925 no Sítio Corredores, mudou-se aos 7 anos (1932) para o Sítio Genipapeiro I e viveu até os 96 anos (2021). Ajudou o sogro 'Nezinho' a cavar e zelar pela cacimba comunitária que abastecia os moradores com água potável, doando depois terreno para poço público (Lei Municipal nº 1.667/2026).",
+      "fontes": ["DOC-002"]
+    },
+    {
+      "id": "P036",
+      "nome": "Joaquim (irmão de Olívia)",
+      "nomesAlternativos": ["Joaquim"],
+      "sexo": "M",
+      "geracao": 3,
+      "lado": "paterno",
+      "vivo": false,
+      "nascimento": { "data": null, "local": "Sítio Água Vermelha, Milagres, Ceará, Brasil" },
+      "resumo": "Um dos 10 filhos de Pedro Inácio Pereira × Maria Antônia de Jesus (Sítio Água Vermelha → SP/Goiás).",
+      "notas": "Irmão de Olívia na família de 10 filhos (4 homens e 6 mulheres) originária do Sítio Água Vermelha, Milagres-CE, que migrou para São Paulo e Goiás.",
+      "fontes": []
+    },
+    {
+      "id": "P037",
+      "nome": "José \"Cazuza\" (irmão de Olívia)",
+      "nomesAlternativos": ["José Cazuza"],
+      "sexo": "M",
+      "geracao": 3,
+      "lado": "paterno",
+      "vivo": false,
+      "nascimento": { "data": null, "local": "Sítio Água Vermelha, Milagres, Ceará, Brasil" },
+      "resumo": "Irmão de Olívia (filho de Pedro Inácio Pereira × Maria Antônia de Jesus).",
+      "notas": "Lembrado pela família como 'José Cazuza', um dos 10 filhos de Pedro Inácio Pereira e Maria Antônia de Jesus (Sítio Água Vermelha, Milagres-CE).",
+      "fontes": []
+    },
+    { "id": "P038", "nome": "Antônio", "sexo": "M", "geracao": 3, "lado": "paterno", "vivo": true },
     {
       "id": "P010",
       "nome": "Antônio Gonçalves Dantas",
@@ -128,22 +143,8 @@
       "nascimento": { "data": "1915", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
       "obito": { "data": "1993", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
       "resumo": "Avó materna; casou-se aos 22 anos em 02/12/1937 na Paróquia de Milagres.",
-      "notas": "Natural e moradora de Milagres-CE; faleceu após julho de 1992 (ainda segurou o neto no colo), em data próxima à do esposo Antônio.",
+      "notas": "Natural e moradora de Milagres-CE; faleceu após julho de 1992, em data próxima à do esposo Antônio.",
       "fontes": ["DOC-009", "DOC-012"]
-    },
-    {
-      "id": "P015",
-      "nome": "Maria (filha de Manoel Alves de Oliveira)",
-      "nomesAlternativos": [],
-      "sexo": "F",
-      "geracao": 3,
-      "lado": "paterno",
-      "vivo": false,
-      "nascimento": { "data": "1924-01-04", "aproximado": false, "local": "Milagres, Ceará, Brasil" },
-      "batismo": { "data": "1924-01-20", "local": "Igreja Matriz de Milagres, Ceará, Brasil" },
-      "resumo": "Tia-avó paterna, batizada na Matriz de Milagres em 20/01/1924.",
-      "notas": "Filha legítima de Manoel Alves de Oliveira e Maria de Oliveira Belém; padrinhos Antonio de Oliveira Belém e Antonia Maria de Oliveira.",
-      "fontes": ["DOC-017"]
     },
     {
       "id": "P026",
@@ -173,8 +174,8 @@
     },
     {
       "id": "P012",
-      "nome": "Manoel Alves de Oliveira",
-      "nomesAlternativos": ["Manuel Alves de Oliveira"],
+      "nome": "Manoel Alves de Oliveira (\"Nezinho\")",
+      "nomesAlternativos": ["Manoel Alves de Oliveira", "Nezinho", "Nezinho Belém"],
       "sexo": "M",
       "geracao": 4,
       "lado": "paterno",
@@ -182,22 +183,23 @@
       "familySearchPid": "PV3G-NB2",
       "nascimento": { "data": "1894-09", "aproximado": false, "local": "Milagres, Ceará, Brasil" },
       "batismo": { "data": "1894-10-02", "local": "Paróquia Nossa Senhora dos Milagres, Milagres, Ceará, Brasil" },
-      "resumo": "Bisavô paterno; casou-se na Capela do Genipapeiro em 15/07/1925 com a irmã de sua 1ª esposa falecida.",
-      "notas": "Batizado em 02/10/1894 em Milagres-CE. Casou-se primeiro em 26/06/1918 com Maria de S. José Belém; após enviuvar, casou-se em 15/07/1925 na Capela do Genipapeiro com a cunhada Maria de Oliveira Belém, mediante dispensa de afinidade em 1º grau — história confirmada pela memória oral da família!",
-      "fontes": ["DOC-013", "DOC-014", "DOC-015", "DOC-017"]
+      "obito": { "data": "1994", "aproximado": false, "local": "Sítio Genipapeiro, Milagres, Ceará, Brasil" },
+      "resumo": "Bisavô 'Nezinho' (viveu ~100 anos: 1894–1994!); casou na Capela do Genipapeiro (1925) e cedeu a cacimba comunitária.",
+      "notas": "Conhecido por 'Nezinho', nasceu em setembro de 1894 (batizado em 02/10/1894) e faleceu centenário em 1994 (PL nº 077/2025). Casou-se primeiro em 26/06/1918 com Maria de S. José Belém; após enviuvar, casou-se em 15/07/1925 na Capela do Genipapeiro com a cunhada Maria de Oliveira Belém ('Maria Neném'), mediante dispensa de afinidade em 1º grau. Cedeu a primeira cacimba de água potável da comunidade no Genipapeiro e dá nome a escola e rua em Milagres-CE.",
+      "fontes": ["DOC-002", "DOC-013", "DOC-014", "DOC-015", "DOC-017"]
     },
     {
       "id": "P013",
-      "nome": "Maria de Oliveira Belém",
-      "nomesAlternativos": ["Maria de Oliveira Belem"],
+      "nome": "Maria de Oliveira Belém (\"Maria Neném\")",
+      "nomesAlternativos": ["Maria de Oliveira Belém", "Maria Neném"],
       "sexo": "F",
       "geracao": 4,
       "lado": "paterno",
       "vivo": false,
       "familySearchPid": "PV3L-TV5",
       "nascimento": { "data": "1908", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
-      "resumo": "Bisavó paterna; casou-se aos 16 anos na Capela do Genipapeiro (1925).",
-      "notas": "Já carregava o sobrenome 'de Oliveira Belém' desde solteira por ser filha de Manoel Belém de Oliveira e Maria Belém de Figueiredo. Foi madrinha de batismo de Miguel Dantas (1947).",
+      "resumo": "Bisavó 'Maria Neném'; casou-se aos 16 anos na Capela do Genipapeiro (1925); irmã de João Belém (Pau de Ferro).",
+      "notas": "Conhecida na família como 'Maria Neném'. Já carregava o sobrenome 'de Oliveira Belém' de solteira por ser filha de Manoel Belém de Oliveira e Maria Belém de Figueiredo. Irmã de João Belém de Oliveira (morador do Sítio Pau de Ferro) e de Maria de S. José Belém.",
       "fontes": ["DOC-013", "DOC-017"]
     },
     {
@@ -208,11 +210,52 @@
       "geracao": 4,
       "lado": "paterno",
       "vivo": false,
+      "familySearchPid": "PM42-48N",
       "nascimento": { "data": "1898", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
       "obito": { "data": "1923", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
-      "resumo": "Irmã mais velha de Maria de Oliveira Belém e 1ª esposa de Manoel Alves de Oliveira (cas. 1918).",
+      "resumo": "Irmã mais velha de Maria Neném e 1ª esposa de Manoel Alves de Oliveira (cas. 1918).",
       "notas": "Casou-se com Manoel Alves de Oliveira em 26/06/1918 no Lugar Exú, Freguesia de Milagres; faleceu jovem e foi sepultada no Cemitério de Milagres antes de julho de 1925.",
       "fontes": ["DOC-013", "DOC-014"]
+    },
+    {
+      "id": "P039",
+      "nome": "João Belém de Oliveira",
+      "nomesAlternativos": ["Joao Belem de Oliveira"],
+      "sexo": "M",
+      "geracao": 4,
+      "lado": "paterno",
+      "vivo": false,
+      "familySearchPid": "KDQP-7HX",
+      "nascimento": { "data": "1892", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
+      "resumo": "Irmão de Maria Neném; morador do Sítio Pau de Ferro e patrono da EEIF João Belém de Oliveira (Santa Catarina).",
+      "notas": "Filho de Manoel Belém de Oliveira e Maria Belém de Figueiredo; casou-se em 14/08/1917 em Milagres-CE com Maria Dioleira da Conceição (M3F2-764). Morava no Sítio Pau de Ferro; dá nome à escola municipal do Sítio Santa Catarina que atende Genipapeiro II e Pau de Ferro.",
+      "fontes": []
+    },
+    {
+      "id": "P032",
+      "nome": "Pedro Inácio Pereira",
+      "nomesAlternativos": ["Pedro Ignacio Pereira"],
+      "sexo": "M",
+      "geracao": 4,
+      "lado": "paterno",
+      "vivo": false,
+      "nascimento": { "data": null, "local": "Sítio Água Vermelha, Milagres, Ceará, Brasil" },
+      "resumo": "Bisavô paterno (Sítio Água Vermelha, Milagres-CE); pai de 10 filhos, migrou para São Paulo e Goiás.",
+      "notas": "Natural do Sítio Água Vermelha (Milagres-CE). Com Maria Antônia de Jesus, teve 10 filhos (4 homens e 6 mulheres, entre eles Olívia, Joaquim, José 'Cazuza' e Antônio). A família viveu uma longa jornada migratória do Cariri cearense passando pelo Maranhão, São Paulo e Goiás.",
+      "fontes": []
+    },
+    {
+      "id": "P033",
+      "nome": "Maria Antônia de Jesus",
+      "nomesAlternativos": ["Maria Antonia de Jesus"],
+      "sexo": "F",
+      "geracao": 4,
+      "lado": "paterno",
+      "vivo": false,
+      "nascimento": { "data": null, "local": "Sítio Água Vermelha, Milagres, Ceará, Brasil" },
+      "resumo": "Bisavó paterna (Sítio Água Vermelha, Milagres-CE); mãe de 10 filhos, filha de 'Mariquinha'.",
+      "notas": "Natural do Sítio Água Vermelha (Milagres-CE), filha de 'Mariquinha'. Mãe de Olívia e seus 9 irmãos; migrou com o marido Pedro Inácio Pereira e os filhos para São Paulo e depois Goiás.",
+      "fontes": []
     },
     {
       "id": "P016",
@@ -223,9 +266,9 @@
       "lado": "materno",
       "vivo": false,
       "familySearchPid": "PV3G-3Q8",
-      "nascimento": { "data": null, "local": "Milagres, Ceará, Brasil" },
-      "resumo": "Bisavô materno; pai de Antônio Gonçalves Dantas, Luiz e Maria Firmina.",
-      "notas": "Comprovado no casamento católico do filho Antônio (02/12/1937) e nos casamentos dos filhos Luiz (1946) e Maria Firmina (1944). Registros civis de filhos citam residência no Distrito do Rosário (antigo Podimirim), Milagres-CE.",
+      "nascimento": { "data": null, "local": "Distrito do Rosário, Milagres, Ceará, Brasil" },
+      "resumo": "Bisavô materno; pai de Antônio Gonçalves Dantas, Luiz e Maria Firmina (Distrito do Rosário).",
+      "notas": "Comprovado no casamento católico do filho Antônio (02/12/1937) e nos casamentos de Luiz (1946) e Maria Firmina (1944). Registros civis de filhos citam residência no Distrito do Rosário (antigo Podimirim), Milagres-CE.",
       "fontes": ["DOC-012", "DOC-019", "DOC-021"]
     },
     {
@@ -297,7 +340,7 @@
       "nascimento": { "data": "1873", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
       "obito": { "data": "1900", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
       "resumo": "Trisavó paterna; filha de Manoel Martins de Oliveira, origem do sobrenome 'de Oliveira' no ramo.",
-      "notas": "Natural de Milagres-CE; casou-se em 27/08/1892 (aos 19 anos, viúva) com Antônio Alves da Costa. O sobrenome de seu pai (Manoel Martins de Oliveira) explica a composição 'Alves de Oliveira' de seu filho Manoel (1894).",
+      "notas": "Natural de Milagres-CE; casou-se em 27/08/1892 (aos 19 anos, viúva) com Antônio Alves da Costa. O sobrenome de seu pai (Manoel Martins de Oliveira) explica a composição 'Alves de Oliveira' do bisavô Manoel (1894).",
       "fontes": ["DOC-014", "DOC-015", "DOC-016"]
     },
     {
@@ -311,7 +354,7 @@
       "familySearchPid": "K8N2-QLB",
       "nascimento": { "data": "1872", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
       "resumo": "Trisavô paterno; casou-se em 04/10/1893 no Sítio Corredores (Pe. Manoel Furtado de Figueiredo).",
-      "notas": "Natural de Milagres-CE (21 anos ao casar em 04/10/1893 no Sítio Corredores; registro civil em 07/10/1893). Foi padrinho da irmã mais velha de seu futuro genro em agosto de 1893. Filiação em auditoria documental (civil 1893 vs. árvore compartilhada).",
+      "notas": "Natural de Milagres-CE (21 anos ao casar em 04/10/1893 no Sítio Corredores; registro civil em 07/10/1893). Foi padrinho da irmã mais velha de seu futuro genro em agosto de 1893. Filiação em auditoria documental (civil 1893 vs. 3 Raimundos distintos em Milagres).",
       "fontes": ["DOC-013", "DOC-014", "DOC-018B", "DOC-020"]
     },
     {
@@ -325,8 +368,21 @@
       "familySearchPid": "M3F2-7FJ",
       "nascimento": { "data": "1873", "aproximado": true, "local": "Milagres, Ceará, Brasil" },
       "resumo": "Trisavó paterna; casou-se aos 20 anos no Sítio Corredores em 04/10/1893.",
-      "notas": "Natural e batizada na freguesia de Milagres-CE; tinha 20 anos ao se casar no Sítio Corredores em 04/10/1893 (corrigindo a estimativa ~1877 da árvore compartilhada).",
+      "notas": "Natural e batizada na freguesia de Milagres-CE; tinha 20 anos ao se casar no Sítio Corredores em 04/10/1893.",
       "fontes": ["DOC-013", "DOC-014", "DOC-018B", "DOC-020"]
+    },
+    {
+      "id": "P034",
+      "nome": "\"Mariquinha\" (avó materna de Olívia)",
+      "nomesAlternativos": ["Mariquinha"],
+      "sexo": "F",
+      "geracao": 5,
+      "lado": "paterno",
+      "vivo": false,
+      "nascimento": { "data": null, "local": "Milagres, Ceará, Brasil" },
+      "resumo": "Trisavó paterna (mãe de Maria Antônia de Jesus — memória oral de Olívia).",
+      "notas": "Lembrada carinhosamente por Olívia como 'Mariquinha' (mãe de Maria Antônia de Jesus, Sítio Água Vermelha, Milagres-CE). Nome civil completo (provavelmente Maria...) em pesquisa nos livros paroquiais.",
+      "fontes": []
     },
     {
       "id": "P028",
@@ -338,7 +394,7 @@
       "vivo": false,
       "familySearchPid": "P9QD-5Q6",
       "nascimento": { "data": "1835", "aproximado": true, "local": "Ceará, Brasil" },
-      "resumo": "Tetravô paterno (nascido por volta de 1835 — pai de Antônio Alves da Costa).",
+      "resumo": "Tetravô paterno (~1835 — pai de Antônio Alves da Costa).",
       "notas": "Vinculado como pai de Antônio Alves da Costa (1865) na Árvore Compartilhada do FamilySearch.",
       "fontes": []
     },
@@ -352,8 +408,8 @@
       "vivo": false,
       "familySearchPid": "P9QD-BJW",
       "nascimento": { "data": "1845", "aproximado": true, "local": "Ceará, Brasil" },
-      "resumo": "Tetravó paterna (nascida por volta de 1845 — mãe de Antônio Alves da Costa).",
-      "notas": "Vinculada como mãe de Antônio Alves da Costa (1865) na Árvore Compartilhada do FamilySearch (1 fonte anexada).",
+      "resumo": "Tetravó paterna (~1845 — mãe de Antônio Alves da Costa).",
+      "notas": "Vinculada como mãe de Antônio Alves da Costa (1865) na Árvore Compartilhada do FamilySearch.",
       "fontes": []
     },
     {
@@ -395,7 +451,7 @@
       "emAuditoria": true,
       "nascimento": { "data": null, "local": "Milagres, Ceará, Brasil" },
       "resumo": "Tetravô paterno citado no casamento civil de 07/10/1893 (em auditoria documental).",
-      "notas": "No registro civil de 07/10/1893 (X9YH-V9SY), os pais de Manoel Belém de Oliveira aparecem como Raymundo Belém de Oliveira e Rita Leite de 'Goid' (Góis). Na árvore compartilhada (K8N2-QLB), alguém vinculou Raimundo Belém de Figueredo (GQNM-536) × Anna Furtado de Figueiredo (GL73-J5R). Como o casamento paroquial de 04/10/1893 não traz os nomes dos pais, a imagem civil de 1893 será conferida em Centro do FamilySearch.",
+      "notas": "No registro civil de 07/10/1893 (X9YH-V9SY), os pais de Manoel Belém de Oliveira aparecem como Raymundo Belém de Oliveira e Rita Leite de 'Goid' (Góis). Nossa auditoria comprovou que existem 3 Raimundos distintos no clã Belém de Milagres — imagem civil de 1893 será conferida em Centro do FamilySearch.",
       "fontes": ["DOC-018A"]
     },
     {
@@ -409,120 +465,27 @@
       "emAuditoria": true,
       "nascimento": { "data": null, "local": "Milagres, Ceará, Brasil" },
       "resumo": "Tetravó paterna citada no casamento civil de 07/10/1893 (em auditoria documental).",
-      "notas": "Grafia exata do sobrenome ('Góis' / 'Góes' / 'Goid') pendente de conferência na imagem do registro civil de 07/10/1893 (X9YH-V9SY) em Centro do FamilySearch.",
+      "notas": "Grafia exata do sobrenome ('Góis' / 'Góes' / 'Goid') pendente de conferência na imagem do registro civil de 07/10/1893 em Centro do FamilySearch.",
       "fontes": ["DOC-018A"]
     }
   ],
   "unioes": [
-    {
-      "id": "U001",
-      "tipo": "casamento",
-      "pessoa1Id": "P002",
-      "pessoa2Id": "P003",
-      "filhosIds": ["P001", "P004", "P005"]
-    },
-    {
-      "id": "U002",
-      "tipo": "casamento",
-      "pessoa1Id": "P008",
-      "pessoa2Id": "P009",
-      "filhosIds": ["P002"]
-    },
-    {
-      "id": "U003",
-      "tipo": "casamento_catolico",
-      "pessoa1Id": "P010",
-      "pessoa2Id": "P011",
-      "data": "1937-12-02",
-      "local": "Paróquia Nossa Senhora dos Milagres, Milagres-CE",
-      "dispensaMatrimonial": "Sem impedimento",
-      "filhosIds": ["P006", "P007", "P003"],
-      "fontes": ["DOC-012"]
-    },
-    {
-      "id": "U004",
-      "tipo": "casamento_catolico",
-      "pessoa1Id": "P012",
-      "pessoa2Id": "P014",
-      "data": "1918-06-26",
-      "local": "Lugar Exú, Freguesia de Milagres-CE",
-      "filhosIds": [],
-      "fontes": ["DOC-014"]
-    },
-    {
-      "id": "U005",
-      "tipo": "casamento_catolico",
-      "pessoa1Id": "P012",
-      "pessoa2Id": "P013",
-      "data": "1925-07-15",
-      "local": "Capela do Genipapeiro, Milagres-CE",
-      "dispensaMatrimonial": "Afinidade no 1º grau simples da linha colateral (irmã da 1ª esposa falecida)",
-      "filhosIds": ["P015", "P008"],
-      "fontes": ["DOC-013"]
-    },
-    {
-      "id": "U006",
-      "tipo": "casamento_catolico",
-      "pessoa1Id": "P020",
-      "pessoa2Id": "P021",
-      "data": "1892-08-27",
-      "local": "Paróquia Nossa Senhora dos Milagres, Milagres-CE",
-      "filhosIds": ["P012"],
-      "fontes": ["DOC-016"]
-    },
-    {
-      "id": "U007",
-      "tipo": "casamento_catolico",
-      "pessoa1Id": "P022",
-      "pessoa2Id": "P023",
-      "data": "1893-10-04",
-      "local": "Sítio Corredores, Freguesia de Milagres-CE (civil em 07/10/1893)",
-      "filhosIds": ["P014", "P013"],
-      "fontes": ["DOC-018A", "DOC-020"]
-    },
-    {
-      "id": "U008",
-      "tipo": "uniao",
-      "pessoa1Id": "P016",
-      "pessoa2Id": "P017",
-      "local": "Milagres-CE (Distrito do Rosário)",
-      "filhosIds": ["P010", "P026", "P027"],
-      "fontes": ["DOC-012", "DOC-019", "DOC-021"]
-    },
-    {
-      "id": "U009",
-      "tipo": "uniao",
-      "pessoa1Id": "P018",
-      "pessoa2Id": "P019",
-      "local": "Milagres-CE",
-      "filhosIds": ["P011"],
-      "fontes": ["DOC-012"]
-    },
-    {
-      "id": "U010",
-      "tipo": "uniao",
-      "pessoa1Id": "P024",
-      "pessoa2Id": "P025",
-      "local": "Milagres-CE",
-      "filhosIds": ["P022"],
-      "fontes": ["DOC-018A"]
-    },
-    {
-      "id": "U011",
-      "tipo": "uniao",
-      "pessoa1Id": "P028",
-      "pessoa2Id": "P029",
-      "local": "Milagres-CE",
-      "filhosIds": ["P020"]
-    },
-    {
-      "id": "U012",
-      "tipo": "uniao",
-      "pessoa1Id": "P030",
-      "pessoa2Id": "P031",
-      "local": "Milagres-CE",
-      "filhosIds": ["P021"]
-    }
+    { "id": "U001", "tipo": "casamento", "pessoa1Id": "P002", "pessoa2Id": "P003", "filhosIds": ["P001", "P004", "P005"] },
+    { "id": "U015", "tipo": "uniao", "pessoa1Id": "P041", "pessoa2Id": null, "filhosIds": ["P042"] },
+    { "id": "U002", "tipo": "casamento", "pessoa1Id": "P008", "pessoa2Id": "P009", "data": "1952", "local": "Goiás, Brasil (~1952; retorno a Milagres ~1953–54)", "filhosIds": ["P002", "P041"] },
+    { "id": "U013", "tipo": "casamento", "pessoa1Id": "P035", "pessoa2Id": "P015", "data": "1956-06-22", "local": "Milagres, Ceará, Brasil (8 filhos)", "filhosIds": [], "fontes": ["DOC-002"] },
+    { "id": "U014", "tipo": "uniao", "pessoa1Id": "P032", "pessoa2Id": "P033", "local": "Sítio Água Vermelha, Milagres-CE (10 filhos: 4H, 6M)", "filhosIds": ["P009", "P036", "P037", "P038"] },
+    { "id": "U016", "tipo": "uniao", "pessoa1Id": null, "pessoa2Id": "P034", "local": "Milagres-CE", "filhosIds": ["P033"] },
+    { "id": "U003", "tipo": "casamento_catolico", "pessoa1Id": "P010", "pessoa2Id": "P011", "data": "1937-12-02", "local": "Paróquia Nossa Senhora dos Milagres, Milagres-CE", "dispensaMatrimonial": "Sem impedimento", "filhosIds": ["P006", "P007", "P003"], "fontes": ["DOC-012"] },
+    { "id": "U004", "tipo": "casamento_catolico", "pessoa1Id": "P012", "pessoa2Id": "P014", "data": "1918-06-26", "local": "Lugar Exú, Freguesia de Milagres-CE", "filhosIds": [], "fontes": ["DOC-014"] },
+    { "id": "U005", "tipo": "casamento_catolico", "pessoa1Id": "P012", "pessoa2Id": "P013", "data": "1925-07-15", "local": "Capela do Genipapeiro, Milagres-CE", "dispensaMatrimonial": "Afinidade no 1º grau simples da linha colateral (irmã da 1ª esposa falecida)", "filhosIds": ["P015", "P008"], "fontes": ["DOC-013"] },
+    { "id": "U006", "tipo": "casamento_catolico", "pessoa1Id": "P020", "pessoa2Id": "P021", "data": "1892-08-27", "local": "Paróquia Nossa Senhora dos Milagres, Milagres-CE", "filhosIds": ["P012"], "fontes": ["DOC-016"] },
+    { "id": "U007", "tipo": "casamento_catolico", "pessoa1Id": "P022", "pessoa2Id": "P023", "data": "1893-10-04", "local": "Sítio Corredores, Freguesia de Milagres-CE (civil em 07/10/1893)", "filhosIds": ["P039", "P014", "P013"], "fontes": ["DOC-018A", "DOC-020"] },
+    { "id": "U008", "tipo": "uniao", "pessoa1Id": "P016", "pessoa2Id": "P017", "local": "Distrito do Rosário, Milagres-CE", "filhosIds": ["P010", "P026", "P027"], "fontes": ["DOC-012", "DOC-019", "DOC-021"] },
+    { "id": "U009", "tipo": "uniao", "pessoa1Id": "P018", "pessoa2Id": "P019", "local": "Milagres-CE", "filhosIds": ["P011"], "fontes": ["DOC-012"] },
+    { "id": "U010", "tipo": "uniao", "pessoa1Id": "P024", "pessoa2Id": "P025", "local": "Milagres-CE", "filhosIds": ["P022"], "fontes": ["DOC-018A"] },
+    { "id": "U011", "tipo": "uniao", "pessoa1Id": "P028", "pessoa2Id": "P029", "local": "Milagres-CE", "filhosIds": ["P020"] },
+    { "id": "U012", "tipo": "uniao", "pessoa1Id": "P030", "pessoa2Id": "P031", "local": "Milagres-CE", "filhosIds": ["P021"] }
   ],
   "documentos": [
     {
@@ -541,7 +504,7 @@
     },
     {
       "id": "DOC-015",
-      "titulo": "Batismo do Bisavô Manoel Alves de Oliveira",
+      "titulo": "Batismo do Bisavô Manoel Alves de Oliveira (\"Nezinho\")",
       "tipo": "batismo_catolico",
       "data": "1894-10-02",
       "local": "Paróquia Nossa Senhora dos Milagres, Milagres-CE",
@@ -550,12 +513,12 @@
       "imagemNumero": "42",
       "imagem": "./documentos/1894-10-02_batismo_Manoel-Alves-de-Oliveira.jpg",
       "urlFamilySearch": "https://www.familysearch.org/ark:/61903/3:1:9392-9TSP-B?lang=pt",
-      "destaque": "Batismo de Manoel (nascido em setembro de 1894), filho de Antonio Alves da Costa e Carolina Maria de Lima.",
+      "destaque": "Batismo de Manoel ('Nezinho', 1894–1994), filho de Antonio Alves da Costa e Carolina Maria de Lima.",
       "transcricao": "Batizado em 2 de outubro de 1894 na Freguesia de Milagres-CE, nascido em setembro do mesmo ano: Manoel, filho legítimo de Antonio Alves da Costa e Carolina Maria de Lima."
     },
     {
       "id": "DOC-018B",
-      "titulo": "Batismo de Antonia (irmã da bisavó Maria de Oliveira Belém)",
+      "titulo": "Batismo de Antonia (irmã de Maria Neném e João Belém)",
       "tipo": "batismo_catolico",
       "data": "1894-12-08",
       "local": "Paróquia Nossa Senhora dos Milagres, Milagres-CE",
@@ -569,7 +532,7 @@
     },
     {
       "id": "DOC-014",
-      "titulo": "1º Casamento de Manoel Alves de Oliveira × Maria de S. José Belém",
+      "titulo": "1º Casamento de Manoel Alves de Oliveira (\"Nezinho\") × Maria de S. José Belém",
       "tipo": "casamento_catolico",
       "data": "1918-06-26",
       "local": "Lugar Exú, Freguesia de Milagres-CE",
@@ -577,7 +540,7 @@
       "dgs": "004129169",
       "imagem": "./documentos/1918-06-26_casamento1_Manoel-Alves-de-Oliveira_Maria-de-S-Jose-Belem.jpg",
       "urlFamilySearch": "https://www.familysearch.org/ark:/61903/3:1:9392-9TSX-41?lang=pt",
-      "destaque": "Primeiro matrimônio do bisavô Manoel (24 anos) com Maria de S. José Belém (20 anos), irmã mais velha de Maria de Oliveira Belém.",
+      "destaque": "Primeiro matrimônio do bisavô Manoel (24 anos) com Maria de S. José Belém (20 anos), irmã mais velha de Maria Neném.",
       "transcricao": "Em 26 de junho de 1918, no Lugar Exú (Freguesia de Milagres), casaram-se Manoel Alves de Oliveira (24 anos, filho de Antonio Alves da Costa e da falecida Carolina de Lima) e Maria de S. José Belém (20 anos, filha de Manoel Belém de Oliveira e Maria Belém de Figueiredo)."
     },
     {
@@ -591,12 +554,12 @@
       "imagemNumero": "2697",
       "imagem": "./documentos/1924-01-20_batismo_Maria_Manoel-Alves-de-Oliveira.jpg",
       "urlFamilySearch": "https://www.familysearch.org/ark:/61903/3:1:9392-9TQQ-XV?lang=pt",
-      "destaque": "Tia-avó Maria, nascida em 04/01/1924 e batizada na Matriz de Milagres 18 meses antes da cerimônia no Genipapeiro.",
+      "destaque": "Tia-avó Maria (provável Maria Alves de Oliveira, casada em 1956 com Odilo Belém de Oliveira), nascida em 04/01/1924.",
       "transcricao": "Batizada em 20 de janeiro de 1924 na Igreja Matriz de Milagres (nascida em 4 de janeiro de 1924): Maria, filha legítima de Manoel Alves de Oliveira e Maria de Oliveira Belém. Padrinhos: Antonio de Oliveira Belém e Antonia Maria de Oliveira."
     },
     {
       "id": "DOC-013",
-      "titulo": "2º Casamento na Capela do Genipapeiro — Manoel Alves de Oliveira × Maria de Oliveira Belém",
+      "titulo": "2º Casamento na Capela do Genipapeiro — \"Nezinho\" × \"Maria Neném\"",
       "tipo": "casamento_catolico",
       "data": "1925-07-15",
       "local": "Capela do Genipapeiro, Milagres-CE",
@@ -636,6 +599,17 @@
       "transcricao": "Em 14 de setembro de 1944, na Paróquia de Milagres, casaram-se José Belém de Figueiredo (filho de Canuto Belém de Oliveira e Joana Belém de Figueiredo) e Maria Firmina de Figueiredo (filha de Raimundo Dantas de Figueiredo e Firmina Maria de Figueiredo)."
     },
     {
+      "id": "DOC-002",
+      "titulo": "PL nº 077/2025 & Lei Mun. nº 1.667/2026 — Biografia de Odilo Belém de Oliveira, Maria Alves e \"Nezinho\"",
+      "tipo": "casamento_civil",
+      "data": "2026-02-10",
+      "local": "Câmara Municipal de Milagres-CE",
+      "colecao": "Acervo Legislativo Municipal de Milagres",
+      "imagem": null,
+      "urlFamilySearch": "./documentos/2025-12-12_PL-077-2025_Odilo-Belem-de-Oliveira_Maria-Alves_Nezinho.pdf",
+      "destaque": "Documento oficial da Câmara confirmando Odilo (1925–2021), Maria Alves de Oliveira (cas. 22/06/1956) e a cacimba do sogro 'Nezinho' (fal. 1994)."
+    },
+    {
       "id": "DOC-020",
       "titulo": "Casamento Católico no Sítio Corredores — Manoel Belim de Oliveira × Maria Belim de Figueiredo",
       "tipo": "casamento_catolico",
@@ -645,9 +619,7 @@
       "dgs": "004129169",
       "imagemNumero": "131",
       "imagem": null,
-      "urlFamilySearch": "https://www.familysearch.org/ark:/61903/3:1:9392-9TSJ-CM?lang=pt",
-      "destaque": "Celebrado pelo Pe. Manoel Furtado de Figueiredo no Sítio Corredores, 3 dias antes do casamento civil.",
-      "transcricao": "Em 4 de outubro de 1893, às 14h, em casa particular no Sítio Corredores (Milagres-CE), celebraram matrimônio Manoel Belim de Oliveira (21 anos) e Maria Belim de Figueiredo (20 anos), solteiros, naturais e moradores desta freguesia."
+      "urlFamilySearch": "https://www.familysearch.org/ark:/61903/3:1:9392-9TSJ-CM?lang=pt"
     },
     {
       "id": "DOC-018A",
@@ -705,14 +677,14 @@
       "dataTexto": "1835 – 1849",
       "categoria": "contexto",
       "titulo": "Geração dos Tetravós no Cariri Cearense",
-      "descricao": "Nascem os tetravós paternos Ignácio Alves da Costa (~1835), Manoel Martins de Oliveira (~1840), Justina Maria da Gloria (~1845) e Maria Joaquina de Jesus (~1849). Nesse mesmo período, Milagres torna-se Vila (1846) e Paróquia independente de Missão Velha (1850).",
+      "descricao": "Nascem os tetravós paternos Ignácio Alves da Costa (~1835), Manoel Martins de Oliveira (~1840), Justina Maria da Gloria (~1845) e Maria Joaquina de Jesus (~1849). Nesse período, Milagres torna-se Vila (1846) e Paróquia independente de Missão Velha (1850).",
       "personId": "P028"
     },
     {
       "dataTexto": "18 de fevereiro de 1865",
       "categoria": "paterno",
       "titulo": "Nascimento de Antônio Alves da Costa",
-      "descricao": "Nasce em Milagres-CE o trisavô paterno Antônio Alves da Costa (batizado em 15 de abril de 1865), filho de Ignácio Alves da Costa e Justina Maria da Gloria.",
+      "descricao": "Nasce em Milagres-CE o trisavô paterno Antônio Alves da Costa (batizado em 15/04/1865), filho de Ignácio Alves da Costa e Justina Maria da Gloria.",
       "personId": "P020"
     },
     {
@@ -733,24 +705,23 @@
     {
       "dataTexto": "Setembro – Outubro de 1894",
       "categoria": "paterno",
-      "titulo": "Nascimento e Batismo de Manoel Alves de Oliveira",
-      "descricao": "Nasce em setembro de 1894 (batizado em 02/10/1894) o bisavô paterno Manoel Alves de Oliveira, reunindo 'Alves' do pai e 'de Oliveira' do avô materno Manoel Martins de Oliveira.",
+      "titulo": "Nascimento e Batismo de Manoel Alves de Oliveira (\"Nezinho\")",
+      "descricao": "Nasce em setembro de 1894 (batizado em 02/10/1894) o bisavô 'Nezinho' — que viveria ~100 anos até 1994 no Sítio Genipapeiro!",
       "docId": "DOC-015",
       "personId": "P012"
     },
     {
-      "dataTexto": "26 de junho de 1918",
-      "categoria": "paterno",
-      "titulo": "1º Casamento de Manoel Alves de Oliveira",
-      "descricao": "Manoel (24 anos) casa-se no Lugar Exú (Milagres-CE) com Maria de S. José Belém (20 anos), que viria a falecer jovem.",
-      "docId": "DOC-014",
-      "personId": "P012"
+      "dataTexto": "1920",
+      "categoria": "contexto",
+      "titulo": "Sítios Genipapeiro, Água Vermelha e Santa Catarina no Censo Rural do Brasil",
+      "descricao": "O Recenseamento Rural de 1920 já registra oficialmente os sítios Genipapeiro, Água Vermelha (3 imóveis), Santa Catarina, Corredor e Fazenda Brejinho do Belém (Canuto Belém de Oliveira) em Milagres-CE.",
+      "personId": "P032"
     },
     {
       "dataTexto": "15 de julho de 1925",
       "categoria": "paterno",
-      "titulo": "Casamento na Capela do Genipapeiro com Dispensa Eclesiástica",
-      "descricao": "Após enviuvar, Manoel Alves de Oliveira casa-se na Capela do Genipapeiro com a cunhada Maria de Oliveira Belém (16 anos), mediante dispensa de afinidade em 1º grau — fato guardado na tradição oral da família por mais de um século.",
+      "titulo": "Casamento na Capela do Genipapeiro — \"Nezinho\" × \"Maria Neném\"",
+      "descricao": "Após enviuvar de Maria de S. José Belém (cas. 1918), Manoel Alves de Oliveira casa-se na Capela do Genipapeiro com a cunhada Maria de Oliveira Belém (16 anos), mediante dispensa de afinidade em 1º grau.",
       "docId": "DOC-013",
       "personId": "P012"
     },
@@ -763,33 +734,32 @@
       "personId": "P010"
     },
     {
-      "dataTexto": "14 de setembro de 1944",
-      "categoria": "materno",
-      "titulo": "Laços entre os Dois Clãs em Milagres",
-      "descricao": "Maria Firmina de Figueiredo (irmã do avô materno Antônio) casa-se com José Belém de Figueiredo (filho de Canuto Belém de Oliveira), comprovando a convivência estreita entre as famílias Belém de Oliveira e Dantas de Figueiredo.",
-      "docId": "DOC-019",
-      "personId": "P027"
+      "dataTexto": "Anos 1935 – 1954",
+      "categoria": "paterno",
+      "titulo": "A Grande Jornada: Sítio Água Vermelha → Maranhão → São Paulo → Goiás → Milagres",
+      "descricao": "A família de Pedro Inácio Pereira e Maria Antônia de Jesus (10 filhos) sai do Sítio Água Vermelha rumo ao Maranhão, depois São Paulo e Goiás. Lá, Olívia conhece José Belém de Oliveira ('Zequinha'); casam-se em Goiás (~1952) e voltam a Milagres (~1953–1954).",
+      "personId": "P032"
     },
     {
-      "dataTexto": "1947 – 1948",
-      "categoria": "materno",
-      "titulo": "Os Pequenos Irmãos Miguel Dantas e Maria Jara",
-      "descricao": "Nascem e falecem ainda bebês em Milagres-CE dois filhos de Antônio e Margarida: Miguel Dantas (jan–fev/1947, batizado tendo os bisavós paternos Manoel e Maria de Oliveira Belém como padrinhos) e Maria Jara (mar–nov/1948).",
-      "personId": "P006"
+      "dataTexto": "22 de junho de 1956",
+      "categoria": "paterno",
+      "titulo": "Casamento de Odilo Belém de Oliveira × Maria Alves de Oliveira",
+      "descricao": "Odilo (nasc. 1925 no Sítio Corredores) casa-se com a filha de 'Nezinho', Maria Alves de Oliveira, formando família de 8 filhos no Sítio Genipapeiro I e mantendo viva a cacimba comunitária após o falecimento de 'Nezinho' em 1994.",
+      "personId": "P035"
     }
   ],
   "contribuicoesFamilia": [
     {
-      "data": "24/12/2026",
-      "autor": "Memória familiar (lado materno)",
-      "tema": "Os padrinhos de batismo de Miguel (1947)",
-      "relato": "A lembrança de uma antiga certidão de batismo de Miguel apontando Manoel Alves de Oliveira e Maria de Oliveira Belém como padrinhos foi a bússola que nos levou direto ao casamento na Capela do Genipapeiro!"
+      "data": "25/12/2026",
+      "autor": "Conversa de Natal com Vovó Olívia e Adalberto",
+      "tema": "Sítio Água Vermelha, Maranhão, São Paulo, Goiás (~1952) e apelidos antigos",
+      "relato": "Revelou que os pais de Olívia — Pedro Inácio Pereira e Maria Antônia de Jesus (10 filhos: 4 homens e 6 mulheres, incl. Joaquim, José 'Cazuza' e Antônio; avó materna 'Mariquinha') — também eram de Milagres (Sítio Água Vermelha), migraram para SP e Goiás; Olívia morou no Maranhão aos ~9 anos (1ª Comunhão), conheceu Zequinha no Sudeste e casaram em Goiás (~1952). Confirmou que Manoel Alves de Oliveira era 'Nezinho' (escola/rua), Maria de Oliveira Belém era 'Maria Neném', Odilo era casado com a irmã de Zequinha e João Belém de Oliveira (Sítio Pau de Ferro) era irmão de Maria Neném!"
     },
     {
       "data": "24/12/2026",
-      "autor": "Memória familiar (lado paterno)",
-      "tema": "Sítio Genipapeiro II e raízes em Goiás / São Paulo",
-      "relato": "A família paterna tem raízes profundas no Sítio Genipapeiro II (Milagres-CE), enquanto a família da avó paterna Olívia possui ramificações em Goiás e São Paulo — próximo grande capítulo da nossa pesquisa."
+      "autor": "Memória familiar (lado materno)",
+      "tema": "Os padrinhos de batismo de Miguel (1947)",
+      "relato": "A lembrança de uma antiga certidão de batismo de Miguel apontando Manoel Alves de Oliveira ('Nezinho') e Maria de Oliveira Belém ('Maria Neném') como padrinhos foi a bússola que nos levou direto ao casamento na Capela do Genipapeiro!"
     },
     {
       "data": "24/12/2026",
@@ -799,9 +769,9 @@
     }
   ],
   "misteriosAbertos": [
-    "Ramo da avó paterna Olívia (Goiás e São Paulo): descobrir sobrenome de solteira, pais falecidos e em qual cidade/década os parentes migraram.",
+    "Casamento de Zequinha × Olívia em Goiás (~1952): descobrir a cidade exata em Goiás (lembrando que Ceres, Rialma e Goianésia só se emanciparam em 1953 — registros de 1952 ficam em Cidade de Goiás, Jaraguá, Anápolis ou Goiânia).",
+    "Família de Pedro Inácio Pereira × Maria Antônia de Jesus (Sítio Água Vermelha): localizar o casamento deles nos livros paroquiais de Milagres, o nome civil completo da avó 'Mariquinha' e os nomes dos outros 6 irmãos de Olívia.",
     "Trisavós maternos (pais de Raimundo Dantas × Firmina e de Manoel Alves × Maria Dantas): os livros de casamentos de Milagres de 1894–1917 exigem consulta presencial em um Centro do FamilySearch (Crato ou Juazeiro do Norte).",
-    "Auditoria dos pais de Manoel Belém de Oliveira (casamento civil de 07/10/1893): confirmar se descendia de Raymundo Belém de Oliveira × Rita Leite de Góis ou do tronco de Francisco da Silva Belém (1804).",
-    "Data exata de nascimento de José Belém de Oliveira: confirmar se corresponde ao registro de 19/06/1926 (11 meses após o casamento na Capela do Genipapeiro) e qual a relação com a E.M. Manoel Alves de Oliveira em Milagres-CE."
+    "Auditoria dos pais de Manoel Belém de Oliveira (casamento civil de 07/10/1893): conferir a imagem civil em Centro do FamilySearch para separar os 3 Raimundos distintos do clã Belém."
   ]
 }
