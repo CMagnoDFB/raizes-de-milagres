@@ -941,29 +941,34 @@
 
       // ROW 5 — Trisavós (1865–1893)
       const r5p = document.getElementById("row5-paterno");
-      r5p.style.gap = "90px";
-      r5p.style.paddingLeft = "120px";
+      r5p.style.gap = "56px";
+      r5p.style.paddingLeft = "80px";
       r5p.append(
         makeCouple("U006", "P020", "P021", "💍 1892", "📜 Ver", "DOC-016"),
-        makeCouple("U007", "P022", "P023", "💍 1893", "Corredores", null)
+        makeCouple("U007", "P022", "P023", "💍 1893", "Corredores", null),
+        makeNode("P034", { secondary: true, roleTag: "Avó de Olívia" })
       );
 
-      // ROW 4 — Bisavós (Paterno: Manoel Alves + 2 irmãs! | Materno: Raimundo×Firmina & Manoel Alves×Maria Dantas)
+      // ROW 4 — Bisavós (Paterno: Nezinho + 2 irmãs + João Belém + Pedro Inácio×Maria Antônia | Materno: Raimundo×Firmina & Manoel Alves×Maria Dantas)
       const r4p = document.getElementById("row4-paterno");
-      r4p.style.paddingLeft = "24px";
+      r4p.style.paddingLeft = "0px";
       const sister1Wrap = el("div", { style: "display:inline-flex;align-items:center;gap:6px;" }, [
         makeMarriagePill("U004", "1º cas.", "1918 📜", "DOC-014"),
         makeNode("P014", { secondary: true, roleTag: "1ª esposa · irmã" }),
+        makeNode("P039", { secondary: true, roleTag: "Irmão · Pau de Ferro" }),
       ]);
       const manoelCouple = makeCouple("U005", "P012", "P013", "💍 1925", "Genipapeiro 📜", "DOC-013", sister1Wrap);
       const ribbon = el("button", {
         type: "button",
         className: "story-ribbon",
-        textContent: "✨ História real da família: casou-se com a irmã da 1ª esposa (ver manuscrito 1925)",
+        textContent: "✨ História real: Nezinho (1894–1994) casou-se com a irmã da 1ª esposa (manuscrito 1925)",
       });
       ribbon.addEventListener("click", () => openRelic("DOC-013"));
       manoelCouple.append(ribbon);
-      r4p.append(manoelCouple);
+      r4p.append(
+        manoelCouple,
+        makeCouple("U014", "P032", "P033", "💍", "Água Vermelha")
+      );
 
       const r4m = document.getElementById("row4-materno");
       r4m.append(
@@ -973,10 +978,13 @@
 
       // ROW 3 — Avós & Tios-Avós
       const r3p = document.getElementById("row3-paterno");
-      r3p.style.paddingLeft = "45px";
+      r3p.style.paddingLeft = "20px";
       r3p.append(
-        makeNode("P015", { secondary: true, roleTag: "Irmã · 1924" }),
-        makeCouple("U002", "P008", "P009", "💍", "Genipapeiro II")
+        makeCouple("U013", "P035", "P015", "💍 1956", "Genipapeiro I"),
+        makeCouple("U002", "P008", "P009", "💍 ~1952", "Goiás"),
+        makeNode("P036", { secondary: true, roleTag: "Irmão de Olívia" }),
+        makeNode("P037", { secondary: true, roleTag: "Irmão de Olívia" }),
+        makeNode("P038", { secondary: true, roleTag: "Irmão de Olívia" })
       );
 
       const r3m = document.getElementById("row3-materno");
@@ -986,9 +994,10 @@
         makeCouple("U003", "P010", "P011", "💍 1937", "Milagres 📜", "DOC-012")
       );
 
-      // ROW 2 — Encontro dos dois ramos (Adalberto 💍 Francisca + irmãos Miguel & Maria Jara)
+      // ROW 2 — Encontro dos dois ramos (Aldemir + Adalberto 💍 Francisca + irmãos Miguel & Maria Jara)
       const r2 = document.getElementById("row2-center");
       r2.append(
+        makeNode("P041", { secondary: true, roleTag: "Irmão" }),
         makeCouple("U001", "P002", "P003", "💍", "União"),
         makeNode("P006", { secondary: true, roleTag: "Irmão · 1947" }),
         makeNode("P007", { secondary: true, roleTag: "Irmã · 1948" })
@@ -997,6 +1006,7 @@
       // ROW 1 — Nova geração (base, em pé de igualdade!)
       const r1 = document.getElementById("row1-center");
       r1.append(
+        makeNode("P042", { secondary: true }),
         makeNode("P004"),
         makeNode("P001"),
         makeNode("P005")
@@ -1037,12 +1047,15 @@
         { from: '[data-union-id="U012"]', to: ["P021"], color: "var(--paterno)" },
         { from: '[data-union-id="U010"]', to: ["P022"], color: "var(--uniao)", dashed: true },
         { from: '[data-union-id="U006"]', to: ["P012"], color: "var(--paterno)" },
-        { from: '[data-union-id="U007"]', to: ["P013", "P014"], color: "var(--paterno)" },
+        { from: '[data-union-id="U007"]', to: ["P013", "P014", "P039"], color: "var(--paterno)" },
+        { from: '[data-node-id="P034"]', to: ["P033"], color: "var(--paterno)", dashed: true },
         { from: '[data-union-id="U005"]', to: ["P015", "P008"], color: "var(--paterno)" },
+        { from: '[data-union-id="U014"]', to: ["P009", "P036", "P037", "P038"], color: "var(--paterno)" },
         { from: '[data-union-id="U008"]', to: ["P027", "P026", "P010"], color: "var(--materno)" },
         { from: '[data-union-id="U009"]', to: ["P011"], color: "var(--materno)" },
-        { from: '[data-union-id="U002"]', to: ["P002"], color: "var(--paterno)" },
+        { from: '[data-union-id="U002"]', to: ["P041", "P002"], color: "var(--paterno)" },
         { from: '[data-union-id="U003"]', to: ["P003", "P006", "P007"], color: "var(--materno)" },
+        { from: '[data-node-id="P041"]', to: ["P042"], color: "var(--paterno)" },
         { from: '[data-union-id="U001"]', to: ["P004", "P001", "P005"], color: "var(--uniao)" },
       ];
 
